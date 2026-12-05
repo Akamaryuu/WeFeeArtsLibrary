@@ -243,7 +243,7 @@ async function loadSfInstrument(name){
       const buf = buffers[midi]; if(!buf) return null;
       const src = actx.createBufferSource(); src.buffer = buf;
       const g = actx.createGain();
-      const vol = Math.min((opts && opts.gain) || 1, 4) * 0.3;
+      const vol = Math.min((opts && opts.gain) || 1, 4) * 0.75;
       const dur = (opts && opts.duration) || 1.5;
       g.gain.setValueAtTime(vol, when);
       g.gain.exponentialRampToValueAtTime(0.001, when + dur);
