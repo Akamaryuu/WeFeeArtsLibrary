@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAMLミュージックプレイヤー (Wad版) | WeFeeArts Library</title>
+<meta name="description" content="GitHub Pages上のYAML曲データ（1曲1ファイル）を読み込んで再生するプレイヤー。MuseMusicPlayer / MuseMusic8bitPlayer の全曲を収録。">
+<meta property="og:title" content="YAMLミュージックプレイヤー (Wad版)">
+<meta property="og:description" content="YAML形式の曲データを Wad (Web Audio DAW) で再生するプレイヤー">
+<meta property="og:image" content="https://akamaryuu.github.io/WeFeeArtsHub/assets/ogp/library.jpg">
+<meta property="og:type" content="website">
+<script src="js-yaml.min.js"></script>
+<script src="wad.min.js"></script>
+<style>
+  :root{
+    --bg:#1d0f0f; --panel:#2a1515; --panel2:#3a1e1e; --line:#5f3030; --text:#f9e9e9; --muted:#c49a9a; --accent:#ff7a5c; --accent2:#ffd76a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; padding:16px; max-width:860px; margin:0 auto;}
+  header h1{font-size:22px; letter-spacing:.04em;}
+  header p{color:var(--muted); font-size:13px; margin-top:4px; line-height:1.6;}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:14px;}
+  .np-title{font-size:20px; font-weight:700; line-height:1.4;}
+  .np-meta{color:var(--muted); font-size:13px; margin-top:4px;}
+  .np-meta b{color:var(--accent2); font-weight:600;}
+  .progress{height:8px; background:var(--panel2); border-radius:99px; margin-top:12px; overflow:hidden;}
+  .progress > div{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .1s linear;}
+  .transport{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  button{background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 14px; font-size:15px; cursor:pointer;}
+  button:hover{border-color:var(--accent);}
+  button.main{background:var(--accent); color:#1a1430; font-weight:700; width:58px; height:58px; border-radius:50%; font-size:22px; padding:0;}
+  button.active{border-color:var(--accent2); color:var(--accent2);}
+  .vol{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px;}
+  input[type=range]{accent-color:var(--accent);}
+  .lib-title{font-size:15px; font-weight:700; margin:18px 0 8px; color:var(--accent);}
+  .track{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 13px; margin-bottom:6px; border-radius:10px;}
+  .track .t{font-size:15px;}
+  .track .m{color:var(--muted); font-size:12px; white-space:nowrap;}
+  .track.playing{border-color:var(--accent2);}
+  .track.playing .t{color:var(--accent2);}
+  .status{color:var(--muted); font-size:13px; margin-top:10px; min-height:1.4em;}
+  footer{color:var(--muted); font-size:12px; margin:22px 0 8px; line-height:1.7;}
+  a{color:var(--accent);}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔊 YAMLミュージックプレイヤー（Wad版）</h1>
+  <p>同じ YAML 曲データを <b>Wad</b>（Web Audio DAW）で再生する版です。データ置き場は <a href="../data/music/musemusicplayer/index.yaml">data/music/</a> です。</p>
+</header>
+
+<div class="panel">
+  <div class="np-title" id="npTitle">曲を選んでください</div>
+  <div class="np-meta" id="npMeta">—</div>
+  <div class="progress"><div id="prog"></div></div>
+  <div class="transport">
+    <button id="prevBtn" title="前の曲">⏮</button>
+    <button class="main" id="playBtn" title="再生／一時停止">▶</button>
+    <button id="nextBtn" title="次の曲">⏭</button>
+    <button id="loopBtn" class="active" title="ループモード">🔁 1曲</button>
+    <span class="vol">音量 <input type="range" id="vol" min="0" max="100" value="80"></span>
+  </div>
+  <div class="status" id="status">読み込み中…</div>
+</div>
+
+<div id="lists"></div>
+
+<footer>
+  曲データ形式: Chiptune / Game BGM Spec（音名＋null のステップ配列）。各 YAML は単体でインポートできます。<br>
+  再生エンジン: Wad (Web Audio DAW) 4.13.0 / YAML パーサー: js-yaml 4.1.0 (MIT) / ドラムのみ Web Audio 合成
+</footer>
+
+<script>
+"use strict";
+/* ============ 基本 ============ */
+const LIBS = [
+  { name: "MuseMusicPlayer",     base: "../data/music/musemusicplayer/" },
+  { name: "MuseMusic8bitPlayer", base: "../data/music/muse8bit/" }
+];
+const $ = id => document.getElementById(id);
+let playlist = [];       // {lib, title, composer, bpm, key, url}
+let current = -1;        // playlist index
+let score = null;        // 構築済みスコア
+let actx = null, master = null, leadBus = null;
+let playing = false, curStep = 0, nextTime = 0, timer = null;
+let loopMode = "one";    // one | all | off
+let noiseBuf = null;
+
+const NOTE_RE = /^([A-G])(#|b)?(-?\d)$/;
+const SEMI = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+function noteToFreq(n){
+  const m = NOTE_RE.exec(n); if(!m) return null;
+  let s = SEMI[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+  const midi = s + (parseInt(m[3],10)+1)*12;
+  return 440*Math.pow(2,(midi-69)/12);
+}
+function noteToMidi(n){
+  const m = NOTE_RE.exec(n); if(!m) return null;
+  let s = SEMI[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+  return s + (parseInt(m[3],10)+1)*12;
+}
+function midiToNoteName(midi){
+  const names = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  return names[midi%12] + (Math.floor(midi/12)-1);
+}
+
+/* ============ スコア構築 ============ */
+// 配列→イベント列。sustain=true のとき同音の連続を1音にまとめる
+function noteEvents(arr, sustain){
+  const evs = []; if(!arr) return evs;
+  let i = 0;
+  while(i < arr.length){
+    const n = arr[i];
+    if(n == null){ i++; continue; }
+    let len = 1;
+    if(sustain){ while(i+len < arr.length && arr[i+len] === n) len++; }
+    evs.push({ step:i, note:n, len });
+    i += len;
+  }
+  return evs;
+}
+function buildScore(t){
+  const isMMP = t.player === "MuseMusicPlayer";
+  const spb = t.steps_per_bar || 16;
+  const total = t.total_steps || (t.parts && t.parts.lead ? t.parts.lead.length : 64);
+  const st = t.settings || {};
+  const voice = st.voice || {};
+  const sc = {
+    bpm: t.bpm || 120, spb, total,
+    lead: [], sub: [], bass: [], arp: [], wobble: t.wobble_events || [],
+    drums: {},           // step -> ["K","S","H","T1","T2","T3"]
+    pad: t.parts && t.parts.pad_chords ? t.parts.pad_chords : null,
+    sectionGain: st.section_gain_per_bar || null,
+    voice: {
+      leadWave: voice.melodyWave || t.lead_wave || "square",
+      leadGain: voice.melodyGain != null ? voice.melodyGain : 0.16,
+      attack:   voice.melodyAttack || 0.005,
+      subWave:  voice.subWave || t.sub_wave || "triangle",
+      subGain:  voice.subGain != null ? voice.subGain : 0.08,
+      bassWave: voice.bassWave || t.bass_wave || "triangle",
+      bassGain: voice.bassGain != null ? voice.bassGain : 0.22,
+      padWave:  voice.padWave || "triangle",
+      padGain:  voice.padGain != null ? voice.padGain : 0.04,
+      filter:   voice.filter || null
+    },
+    arpGain: 0.07, delayMix: st.delay_mix || 0, delayFb: st.delay_feedback || 0,
+    drumLevel: st.drum_level != null ? st.drum_level : 0.9
+  };
+  const P = t.parts || {};
+  sc.lead = noteEvents(P.lead, isMMP);
+  sc.sub  = noteEvents(P.sub,  isMMP);
+  sc.bass = noteEvents(P.bass, isMMP);
+  // ドラム
+  const addD = (step, kind) => { (sc.drums[step] = sc.drums[step] || []).push(kind); };
+  if(Array.isArray(P.drums)){
+    P.drums.forEach((d,i)=>{ if(d) addD(i, d); });
+  } else if(P.drums){
+    (P.drums.kick  || []).forEach((v,i)=>{ if(v) addD(i,"K"); });
+    (P.drums.snare || []).forEach((v,i)=>{ if(v) addD(i,"S"); });
+    (P.drums.hat   || []).forEach((v,i)=>{ if(v) addD(i,"H"); });
+    (P.drums.tom   || []).forEach((v,i)=>{ if(v) addD(i, v==="H"?"T1":v==="M"?"T2":"T3"); });
+  }
+  // アルペジオ生成（subパートが無い曲のみ、pad_chords から）
+  if(isMMP && st.arp && sc.pad && !P.sub){
+    const arp = st.arp, every = arp.every || 2;
+    sc.arpGain = arp.gain != null ? arp.gain : 0.07;
+    const pat = arp.mode === "updown" ? [0,1,2,1] : arp.mode === "sample" ? [0,1,2,1] : [0,1,2];
+    const bars = Math.floor(total / spb);
+    for(let b=0; b<bars; b++){
+      const chord = sc.pad[b % sc.pad.length]; if(!chord) continue;
+      const gust = arp.gust && arp.gust.bars && arp.gust.bars.includes(b) ? arp.gust : null;
+      const ev = gust ? gust.every : every, oct = (gust ? gust.octave : arp.octave) || 0;
+      let k = 0;
+      for(let s=0; s<spb; s+=ev){
+        const base = chord[pat[k % pat.length] % chord.length];
+        const midi = noteToMidi(base); if(midi == null) continue;
+        sc.arp.push({ step: b*spb+s, note: midiToNoteName(midi+oct), len: 1 });
+        k++;
+      }
+    }
+    sc.arpWave = arp.wave || "sine";
+  }
+  return sc;
+}
+
+/* ============ Wad エンジン ============ */
+let wads = null;
+function wctx(){ return Wad.audioContext; }
+function ensureCtx(){
+  if(actx) return;
+  actx = wctx();
+  master = actx.createGain(); master.gain.value = $("vol").value/100;
+  master.connect(actx.destination);
+  const len = actx.sampleRate;
+  noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+}
+function setupWads(){
+  const V = score.voice;
+  const mk = (wave, vol, env) => new Wad({ source: wave, volume: vol, env: env || { attack: 0.005, decay: 0.08, sustain: 0.5, release: 0.25 } });
+  const leadOpts = { source: V.leadWave, volume: Math.min(1, V.leadGain*3), env: { attack: V.attack, decay: 0.08, sustain: 0.5, release: 0.3 } };
+  if(V.filter) leadOpts.filter = { type: "lowpass", frequency: V.filter };
+  if(score.delayMix > 0) leadOpts.delay = { delayTime: stepDur()*3, feedback: score.delayFb, wet: score.delayMix };
+  wads = {
+    lead: new Wad(leadOpts),
+    sub:  mk(V.subWave, Math.min(1, V.subGain*3)),
+    bass: mk(V.bassWave, Math.min(1, V.bassGain*3)),
+    arp:  mk(score.arpWave || "sine", Math.min(1, score.arpGain*3)),
+    pad:  mk(V.padWave, Math.min(1, V.padGain*4), { attack: 0.12, decay: 0.2, sustain: 0.7, release: 1.0 }),
+    wob:  new Wad({ source: "sawtooth", volume: 0.5, filter: { type: "lowpass", frequency: 900 }, env: { attack: 0.006, decay: 0.1, sustain: 0.8, release: 0.2 } })
+  };
+}
+function noise(t, dur, type, freq, gain){
+  const src = actx.createBufferSource(); src.buffer = noiseBuf;
+  const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+  const g = actx.createGain();
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  src.connect(f); f.connect(g); g.connect(master);
+  src.start(t); src.stop(t+dur+0.02);
+}
+function drum(kind, t){
+  const L = score.drumLevel;
+  if(kind === "K"){
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(160, t);
+    o.frequency.exponentialRampToValueAtTime(48, t+0.11);
+    g.gain.setValueAtTime(0.5*L, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.24);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.26);
+  } else if(kind === "S"){ noise(t, 0.13, "bandpass", 1800, 0.3*L); }
+  else if(kind === "H"){ noise(t, 0.045, "highpass", 7000, 0.15*L); }
+  else {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = kind==="T1"?175:kind==="T2"?132:96;
+    g.gain.setValueAtTime(0.3*L, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.16);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.18);
+  }
+}
+function stepDur(){ return 60/score.bpm * 4/score.spb; }
+function scheduleStep(step, t){
+  const sd = stepDur();
+  const play = (wad, ev, mul) => wad.play({ pitch: ev.note, time: t, env: { hold: Math.max(0.02, ev.len*sd*(mul||0.9)) } });
+  for(const ev of score.lead) if(ev.step === step) play(wads.lead, ev);
+  for(const ev of score.sub)  if(ev.step === step) play(wads.sub, ev);
+  for(const ev of score.bass) if(ev.step === step) play(wads.bass, ev);
+  for(const ev of score.arp)  if(ev.step === step) wads.arp.play({ pitch: ev.note, time: t, env: { hold: sd*0.8 } });
+  for(const ev of score.wobble) if(ev.step === step) wads.wob.play({ pitch: ev.note, time: t, env: { hold: ev.dur_steps*sd*0.9 } });
+  const ds = score.drums[step]; if(ds) for(const k of ds) drum(k, t);
+  if(score.pad && step % score.spb === 0){
+    const chord = score.pad[Math.floor(step/score.spb) % score.pad.length];
+    if(chord) for(const n of chord) wads.pad.play({ pitch: n, time: t, env: { hold: sd*score.spb*0.9 } });
+  }
+}
+function scheduler(){
+  while(nextTime < wctx().currentTime + 0.15){
+    scheduleStep(curStep, nextTime);
+    const disp = curStep, tt = nextTime;
+    setTimeout(()=>{ if(playing) $("prog").style.width = ((disp+1)/score.total*100) + "%"; }, Math.max(0,(tt-wctx().currentTime)*1000));
+    curStep++; nextTime += stepDur();
+    if(curStep >= score.total){
+      if(loopMode === "one"){ curStep = 0; }
+      else if(loopMode === "all"){ const n = current; stopInternal(); playIndex((n+1)%playlist.length); return; }
+      else { stopInternal(); return; }
+    }
+  }
+}
+function startPlay(){
+  ensureCtx();
+  if(actx.state === "suspended") actx.resume();
+  playing = true; $("playBtn").textContent = "⏸";
+  nextTime = wctx().currentTime + 0.06;
+  timer = setInterval(scheduler, 25);
+}
+function stopInternal(){
+  playing = false; $("playBtn").textContent = "▶";
+  if(timer){ clearInterval(timer); timer = null; }
+  if(wads) for(const k of Object.keys(wads)){ try{ wads[k].stop(); }catch(e){} }
+}
+async function playIndex(i){
+  if(i < 0 || i >= playlist.length) return;
+  stopInternal(); curStep = 0; current = i;
+  const item = playlist[i];
+  $("npTitle").textContent = item.title;
+  $("npMeta").innerHTML = "作曲: <b>" + (item.composer || "—") + "</b> / BPM " + item.bpm +
+    (item.key ? " / Key: " + item.key : "") + " / " + item.lib;
+  document.querySelectorAll(".track").forEach((el,idx)=> el.classList.toggle("playing", idx===i));
+  $("status").textContent = "YAML を読み込み中…";
+  try{
+    ensureCtx();
+    const res = await fetch(item.url);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = jsyaml.load(await res.text());
+    score = buildScore(data);
+    setupWads();
+    $("status").textContent = "再生中（Wad）: " + item.url;
+    startPlay();
+  }catch(e){
+    $("status").textContent = "読み込み失敗: " + e.message;
+  }
+}
+
+/* ============ UI ============ */
+$("playBtn").onclick = ()=>{
+  if(current < 0){ if(playlist.length) playIndex(0); return; }
+  if(playing){ stopInternal(); $("status").textContent = "一時停止中"; }
+  else if(score){ startPlay(); $("status").textContent = "再生中"; }
+  else playIndex(current);
+};
+$("nextBtn").onclick = ()=>{ if(playlist.length) playIndex((current+1+playlist.length)%playlist.length); };
+$("prevBtn").onclick = ()=>{ if(playlist.length) playIndex((current-1+playlist.length)%playlist.length); };
+$("loopBtn").onclick = ()=>{
+  loopMode = loopMode==="one" ? "all" : loopMode==="all" ? "off" : "one";
+  $("loopBtn").textContent = loopMode==="one" ? "🔁 1曲" : loopMode==="all" ? "🔁 全曲" : "➡ OFF";
+  $("loopBtn").classList.toggle("active", loopMode!=="off");
+};
+$("vol").oninput = ()=>{ if(master) master.gain.value = $("vol").value/100; };
+
+async function init(){
+  if(typeof Wad === "undefined"){ $("status").textContent = "Wad の読み込みに失敗しました。"; return; }
+  const lists = $("lists");
+  for(const lib of LIBS){
+    try{
+      const res = await fetch(lib.base + "index.yaml");
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const idx = jsyaml.load(await res.text());
+      const h = document.createElement("div"); h.className = "lib-title";
+      h.textContent = "📚 " + lib.name + "（" + idx.tracks.length + "曲）";
+      lists.appendChild(h);
+      for(const tr of idx.tracks){
+        const item = { lib: lib.name, title: tr.title, composer: tr.composer, bpm: tr.bpm, key: tr.key, url: lib.base + tr.file };
+        const myIndex = playlist.length; playlist.push(item);
+        const b = document.createElement("button"); b.className = "track";
+        b.innerHTML = "<span class='t'>" + tr.title + "</span><span class='m'>" +
+          (tr.composer || "—") + " / BPM " + tr.bpm + (tr.key ? " / " + tr.key : "") + "</span>";
+        b.onclick = ()=> playIndex(myIndex);
+        lists.appendChild(b);
+      }
+    }catch(e){
+      const p = document.createElement("p"); p.className = "status";
+      p.textContent = lib.name + " の index.yaml を読み込めませんでした (" + e.message + ")";
+      lists.appendChild(p);
+    }
+  }
+  $("status").textContent = playlist.length ? "全" + playlist.length + "曲を読み込みました。曲を選ぶと再生します。" : "曲が読み込めませんでした。";
+}
+init();
+
+</script>
+</body>
+</html>
