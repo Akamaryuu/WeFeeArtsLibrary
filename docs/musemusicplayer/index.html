@@ -123,6 +123,8 @@
         font-weight: 700;
       }
       .track-desc { font-size: 14.5px; line-height: 1.85; color: var(--ink-2); margin: 0 0 14px; }
+      /* Track picker: only shown inside the compact mobile bar. */
+      .track-select { display: none; }
 
       .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
       .chip {
@@ -393,6 +395,74 @@
         .track-row { grid-template-columns: 50px 1fr auto; gap: 11px; padding: 10px 12px 10px 10px; }
         .track-row img { width: 50px; height: 50px; }
         .row-title { font-size: 16px; }
+
+        /* Compact bar: once the playlist starts scrolling, the pinned
+           panel shrinks to a slim bar (small jacket, title, track
+           picker, play button, progress strip) so the list keeps most
+           of the screen. Scrolling back to the top restores the full
+           panel with every control. */
+        .player.compact {
+          grid-template-columns: 48px minmax(0, 1fr);
+          padding: 8px 10px 14px;
+          gap: 10px;
+          border-radius: 14px;
+          align-items: center;
+        }
+        .player.compact .cover-wrap { width: 48px; }
+        .player.compact .cover { border-radius: 8px; }
+        .player.compact .loop-badge,
+        .player.compact .scene,
+        .player.compact .track-en,
+        .player.compact .track-desc,
+        .player.compact .chips,
+        .player.compact .viz,
+        .player.compact .sliders,
+        .player.compact .times { display: none; }
+        .player.compact .np { padding-right: 52px; }
+        .player.compact h1.track-title {
+          font-size: 15px;
+          line-height: 1.25;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin: 0 0 2px;
+        }
+        .player.compact .track-select {
+          display: block;
+          width: 100%;
+          height: 34px;
+          font: inherit;
+          font-size: 16px;
+          font-weight: 700;
+          color: var(--ink);
+          background: var(--panel-2);
+          border: 1px solid var(--line);
+          border-radius: 9px;
+          padding: 4px 8px;
+        }
+        .player.compact .transport {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          margin: 0;
+          gap: 0;
+          flex-wrap: nowrap;
+        }
+        .player.compact .tbtn,
+        .player.compact .loop-btn { display: none; }
+        .player.compact .play-btn { width: 44px; height: 44px; box-shadow: none; }
+        .player.compact .play-btn svg { width: 20px; height: 20px; }
+        .player.compact .progress-block {
+          position: absolute;
+          left: 10px;
+          right: 10px;
+          bottom: 0;
+          margin: 0;
+        }
+        .player.compact .progress { height: 14px; }
+        .player.compact .progress-track { height: 5px; }
+        .player.compact .progress-dot { width: 11px; height: 11px; border-width: 2px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .cover-wrap.playing .cover, .track-row.active.playing .eq i { animation: none; }
@@ -411,6 +481,7 @@
           <p class="scene" id="npScene">FIELD — フィールド</p>
           <h1 class="track-title" id="npTitle">冒険のテーマ</h1>
           <p class="track-en" id="npEn">THEME OF ADVENTURE</p>
+          <select class="track-select" id="trackSelect" aria-label="曲を選ぶ"></select>
           <p class="track-desc" id="npDesc"></p>
 
           <div class="chips">
@@ -1427,7 +1498,8 @@
         nextBtn: $("nextBtn"), stopBtn: $("stopBtn"), loopBtn: $("loopBtn"), loopLabel: $("loopLabel"),
         volSlider: $("volSlider"), volOut: $("volOut"), muteBtn: $("muteBtn"), volIcon: $("volIcon"),
         tempoSlider: $("tempoSlider"), tempoOut: $("tempoOut"),
-        playlist: $("playlist")
+        playlist: $("playlist"), trackSelect: $("trackSelect"),
+        player: document.querySelector(".player")
       };
       var ICON_PLAY = "M8 5v14l11-7z";
       var ICON_PAUSE = "M6.5 5h4v14h-4zM13.5 5h4v14h-4z";
@@ -1454,6 +1526,13 @@
 
       function buildPlaylist() {
         els.playlist.innerHTML = "";
+        els.trackSelect.innerHTML = "";
+        TRACKS.forEach(function (t, i) {
+          var opt = document.createElement("option");
+          opt.value = i;
+          opt.textContent = t.title;
+          els.trackSelect.appendChild(opt);
+        });
         TRACKS.forEach(function (t, i) {
           var btn = document.createElement("button");
           btn.className = "track-row";
@@ -1496,6 +1575,7 @@
         els.timeTotal.textContent = fmtTime(loopSeconds(t, state.bpm));
         var rows = els.playlist.children;
         for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("active", i === state.trackIndex);
+        els.trackSelect.value = state.trackIndex;
         updateLoopBadge();
         updatePlayUI();
         if (window.navigator && navigator.mediaSession && window.MediaMetadata) {
@@ -1658,6 +1738,28 @@
       els.nextBtn.addEventListener("click", function () {
         selectTrack((state.trackIndex + 1) % TRACKS.length, state.isPlaying);
       });
+      els.trackSelect.addEventListener("change", function () {
+        var i = parseInt(els.trackSelect.value, 10);
+        if (!isNaN(i) && i !== state.trackIndex) selectTrack(i, true);
+      });
+
+      /* On phones the pinned panel is tall, so once the reader starts
+         scrolling the playlist it shrinks into the compact bar (the
+         .compact styles live in the max-width:720px media query, so
+         this class is inert on desktop). Hysteresis on the thresholds
+         keeps the height change from toggling back and forth. */
+      var barCompact = false;
+      function updateCompactBar() {
+        var y = window.pageYOffset || 0;
+        if (!barCompact && y > 120) {
+          barCompact = true;
+          els.player.classList.add("compact");
+        } else if (barCompact && y < 40) {
+          barCompact = false;
+          els.player.classList.remove("compact");
+        }
+      }
+      window.addEventListener("scroll", updateCompactBar, { passive: true });
 
       var LOOP_MODES = [
         { key: "one", label: "1曲リピート" },
@@ -1721,7 +1823,7 @@
 
       document.addEventListener("keydown", function (e) {
         var tag = (e.target && e.target.tagName) || "";
-        if (e.code === "Space" && tag !== "INPUT" && tag !== "BUTTON" && tag !== "TEXTAREA") {
+        if (e.code === "Space" && tag !== "INPUT" && tag !== "BUTTON" && tag !== "TEXTAREA" && tag !== "SELECT") {
           e.preventDefault();
           togglePlay();
         }
