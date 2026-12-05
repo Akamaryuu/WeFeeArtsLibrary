@@ -318,10 +318,10 @@ function scheduleStep(step, t){
   for(const ev of score.lead) if(ev.step === step) playNote(instruments.piano, ev, t, 0.95, 3.2);
   for(const ev of score.sub)  if(ev.step === step) playNote(instruments.piano, ev, t, 0.95, 1.6);
   for(const ev of score.arp)  if(ev.step === step) playNote(instruments.piano, ev, t, 0.9, 2.0);
-  for(const ev of score.bass) if(ev.step === step) playNote(instruments.bass, ev, t, 0.95, 3.4);
+  for(const ev of score.bass) if(ev.step === step) playNote(instruments.bass, ev, t, 0.95, 1.6);
   for(const ev of score.wobble) if(ev.step === step){
     const midi = noteToMidi(ev.note);
-    if(midi != null && instruments.bass) instruments.bass.play(midi, t, { duration: ev.dur_steps*stepDur(), gain: 3.4 });
+    if(midi != null && instruments.bass) instruments.bass.play(midi, t, { duration: ev.dur_steps*stepDur(), gain: 1.6 });
   }
   const ds = score.drums[step]; if(ds) for(const k of ds) drum(k, t);
   if(score.pad && step % score.spb === 0){
