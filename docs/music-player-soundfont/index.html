@@ -190,7 +190,7 @@ function fileNote(n){ return n.replace(/[A-G]#/, s => FLAT[s] || s); }
 function ensureCtx(){
   if(actx) return;
   actx = new (window.AudioContext || window.webkitAudioContext)();
-  master = actx.createGain(); master.gain.value = $("vol").value/100;
+  master = actx.createGain(); master.gain.value = $("vol").value/100*1.8;
   master.connect(actx.destination);
   const len = actx.sampleRate;
   noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
@@ -389,7 +389,7 @@ $("loopBtn").onclick = ()=>{
   $("loopBtn").textContent = loopMode==="one" ? "🔁 1曲" : loopMode==="all" ? "🔁 全曲" : "➡ OFF";
   $("loopBtn").classList.toggle("active", loopMode!=="off");
 };
-$("vol").oninput = ()=>{ if(master) master.gain.value = $("vol").value/100; };
+$("vol").oninput = ()=>{ if(master) master.gain.value = $("vol").value/100*1.8; };
 
 async function init(){
   const lists = $("lists");
