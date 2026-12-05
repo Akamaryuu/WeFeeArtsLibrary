@@ -988,7 +988,7 @@
           drumLevel: 1.0, delayMix: 0.1, delayFeedback: 0.25
         }
       ];
-      var TRACKS = [];
+      var TRACKS = TRACKS_EMBEDDED;
 
       var SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
       function noteToMidi(name) {
@@ -1021,7 +1021,8 @@
         });
         return { map: map, total: step };
       }
-      TRACKS.forEach(function (t) {
+      function precomputeTracks(list) {
+        list.forEach(function (t) {
         var mel = parseLine(t.melody), bas = parseLine(t.bass);
         t.melodyMap = mel.map;
         t.bassMap = bas.map;
@@ -1030,6 +1031,8 @@
         if (t.wobble) t.wobbleMap = parseWobble(t.wobble).map;
         if (t.metal) t.metalMap = parseLine(t.metal).map;
       });
+      }
+      precomputeTracks(TRACKS);
       var LOOPS_PER_TRACK = 4;
       function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
       function fmtTime(sec) {
@@ -1775,6 +1778,7 @@
             loaded.push(yamlToTrack(t));
           }
           TRACKS = loaded;
+          precomputeTracks(TRACKS);
         } catch (err) {
           TRACKS = TRACKS_EMBEDDED;
         }
