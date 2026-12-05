@@ -244,9 +244,11 @@ async function loadSfInstrument(name){
       const buf = buffers[midi]; if(!buf) return null;
       const src = actx.createBufferSource(); src.buffer = buf;
       const g = actx.createGain();
-      const vol = Math.min(((opts && opts.gain) || 1) * 1.1, 3.6);
+      const vol = Math.min(((opts && opts.gain) || 1) * 6, 20);
       const dur = (opts && opts.duration) || 1.5;
+      const rel = Math.min(0.08, dur * 0.3);
       g.gain.setValueAtTime(vol, when);
+      g.gain.setValueAtTime(vol, Math.max(when, when + dur - rel));
       g.gain.exponentialRampToValueAtTime(0.001, when + dur);
       src.connect(g); g.connect(master);
       src.start(when); src.stop(when + dur + 0.1);
@@ -354,15 +356,15 @@ function drum(kind, t){
     o.type = "sine";
     o.frequency.setValueAtTime(160, t);
     o.frequency.exponentialRampToValueAtTime(48, t+0.11);
-    g.gain.setValueAtTime(0.28*L, t);
+    g.gain.setValueAtTime(0.42*L, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t+0.24);
     o.connect(g); g.connect(master); o.start(t); o.stop(t+0.26);
-  } else if(kind === "S"){ noise(t, 0.13, "bandpass", 1800, 0.16*L); }
-  else if(kind === "H"){ noise(t, 0.045, "highpass", 7000, 0.08*L); }
+  } else if(kind === "S"){ noise(t, 0.13, "bandpass", 1800, 0.24*L); }
+  else if(kind === "H"){ noise(t, 0.045, "highpass", 7000, 0.12*L); }
   else {
     const o = actx.createOscillator(), g = actx.createGain();
     o.type = "sine"; o.frequency.value = kind==="T1"?175:kind==="T2"?132:96;
-    g.gain.setValueAtTime(0.16*L, t);
+    g.gain.setValueAtTime(0.24*L, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t+0.16);
     o.connect(g); g.connect(master); o.start(t); o.stop(t+0.18);
   }
