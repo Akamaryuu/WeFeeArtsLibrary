@@ -1,0 +1,130 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "boss"
+title: "ボス戦"
+title_en: "ASHEN DRAGON"
+composer: "Muse"
+scene: "BOSS — 決戦"
+description: "溶岩の荒野に降り立つ巨竜との決戦。Eマイナー、152 BPMの16分アルペジオと刻み続けるベースで畳みかける、緊張感のテーマです。"
+bpm: 152
+key: "E Minor"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 128
+bars: 8
+jacket: "assets/cover-boss.jpg"
+jacket_alt: "ボス戦のジャケットイラスト：溶岩の荒野に降り立つ巨竜"
+accent_color: "#cf3524"
+
+parts:
+    lead: [
+      "E5", "E5", "E5", "E5", "G5", "G5", "E5", "E5", "B4", "B4", "B4", "B4", "E5", "E5", "E5", "E5",
+      "D5", "D5", "D5", "D5", "E5", "E5", "D5", "D5", "B4", "B4", "B4", "B4", "B4", "B4", "B4", "B4",
+      "C5", "C5", "C5", "C5", "E5", "E5", "C5", "C5", "G5", "G5", "G5", "G5", "E5", "E5", "E5", "E5",
+      "D5", "D5", "D5", "D5", "F#5", "F#5", "D5", "D5", "A5", "A5", "A5", "A5", "A5", "A5", "A5", "A5",
+      "B5", "B5", "B5", "B5", "A5", "A5", "G5", "G5", "E5", "E5", "E5", "E5", "D5", "D5", "D5", "D5",
+      "G5", "G5", "G5", "G5", "B5", "B5", "G5", "G5", "D6", "D6", "D6", "D6", "D6", "D6", "D6", "D6",
+      "C6", "C6", "C6", "C6", "B5", "B5", "A5", "A5", "E5", "E5", "E5", "E5", "C5", "C5", "C5", "C5",
+      "F#5", "F#5", "F#5", "F#5", "D#5", "D#5", "D#5", "D#5", "B4", "B4", "B4", "B4", null, null, null, null
+    ]
+    bass: [
+      "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "B2", "B2", "E2", "E2",
+      "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "B2", "B2", "E2", "E2",
+      "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "G2", "G2", "C2", "C2",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "A2", "A2", "D2", "D2",
+      "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "B2", "B2", "E2", "E2",
+      "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "D3", "D3", "G2", "G2",
+      "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "E3", "E3", "A2", "A2",
+      "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "F#3", "F#3", "B2", "B2"
+    ]
+    pad_chords:
+      - ["B3", "E4", "G4"]
+      - ["B3", "E4", "G4"]
+      - ["C4", "E4", "G4"]
+      - ["A3", "D4", "F#4"]
+      - ["B3", "E4", "G4"]
+      - ["G3", "B3", "D4"]
+      - ["A3", "C4", "E4"]
+      - ["B3", "D#4", "F#4"]
+    pad_chords_midi:
+      - [59, 64, 67]
+      - [59, 64, 67]
+      - [60, 64, 67]
+      - [57, 62, 66]
+      - [59, 64, 67]
+      - [55, 59, 62]
+      - [57, 60, 64]
+      - [59, 63, 66]
+    drums:
+        kick: [
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1
+        ]
+        snare: [
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null
+        ]
+        hat: [
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+        ]
+
+settings:
+  voice:
+    melodyWave: sawtooth
+    melodyGain: 0.12
+    filter: 5200
+    bassWave: square
+    bassGain: 0.15
+    padWave: sawtooth
+    padGain: 0.018
+  arp:
+    mode: updown
+    every: 1
+    wave: sawtooth
+    gain: 0.032
+  drum_level: 1
+  delay_mix: 0.1
+  delay_feedback: 0.25
+  drum_options:
+    crash: true
+
+source_notation:
+  lead: E5:2 E5:2 G5:2 E5:2 B4:4 E5:4 D5:2 D5:2 E5:2 D5:2 B4:8 C5:2 C5:2 E5:2 C5:2 G5:4 E5:4 D5:2 D5:2 F#5:2 D5:2 A5:8 B5:4 A5:2 G5:2 E5:4 D5:4 G5:2 G5:2 B5:2 G5:2 D6:8 C6:4 B5:2 A5:2 E5:4 C5:4 F#5:4 D#5:4 B4:4 -:4
+  bass: E2:2 E2:2 E2:2 E2:2 E2:2 E2:2 B2:2 E2:2 E2:2 E2:2 E2:2 E2:2 E2:2 E2:2 B2:2 E2:2 C2:2 C2:2 C2:2 C2:2 C2:2 C2:2 G2:2 C2:2 D2:2 D2:2 D2:2 D2:2 D2:2 D2:2 A2:2 D2:2 E2:2 E2:2 E2:2 E2:2 E2:2 E2:2 B2:2 E2:2 G2:2 G2:2 G2:2 G2:2 G2:2 G2:2 D3:2 G2:2 A2:2 A2:2 A2:2 A2:2 A2:2 A2:2 E3:2 A2:2 B2:2 B2:2 B2:2 B2:2 B2:2 B2:2 F#3:2 B2:2

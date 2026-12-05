@@ -1,0 +1,167 @@
+# MuseMusicPlayer 収録曲一覧 (1曲1ファイル)
+# 各曲のファイル名・タイトル・ジャケット画像の対応表です。
+spec_version: 1
+player: MuseMusicPlayer
+format: 1曲1ファイル (one YAML file per track)
+track_count: 16
+tracks:
+- id: adventure
+  title: 冒険のテーマ
+  title_en: THEME OF ADVENTURE
+  file: adventure.yaml
+  jacket: assets/cover-adventure.jpg
+  bpm: 116
+  key: C Major
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: town
+  title: 街のテーマ
+  title_en: TOWN THEME
+  file: town.yaml
+  jacket: assets/cover-town.jpg
+  bpm: 92
+  key: F Major
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: dungeon
+  title: ダンジョン
+  title_en: INTO THE RUINS
+  file: dungeon.yaml
+  jacket: assets/cover-dungeon.jpg
+  bpm: 80
+  key: D Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: boss
+  title: ボス戦
+  title_en: ASHEN DRAGON
+  file: boss.yaml
+  jacket: assets/cover-boss.jpg
+  bpm: 152
+  key: E Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: adventure-sample
+  title: 冒険のテーマ（サンプル版）
+  title_en: THEME OF ADVENTURE — ORIGINAL SAMPLE
+  file: adventure-sample.yaml
+  jacket: assets/cover-adventure-sample.jpg
+  bpm: 112
+  key: A Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: camp
+  title: 夜の休憩
+  title_en: NIGHT'S REST
+  file: camp.yaml
+  jacket: assets/cover-camp.jpg
+  bpm: 72
+  key: G Major
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: nightsky
+  title: 壮大な夜空
+  title_en: THE VAST NIGHT SKY
+  file: nightsky.yaml
+  jacket: assets/cover-nightsky.jpg
+  bpm: 84
+  key: D Major
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: spring
+  title: 春の訪れ
+  title_en: ARRIVAL OF SPRING
+  file: spring.yaml
+  jacket: assets/cover-spring.jpg
+  bpm: 120
+  key: A Major
+  composer: Muse
+  steps_per_bar: 12
+  total_steps: 96
+- id: eurobeat
+  title: ユーロビートで走り抜けろ！
+  title_en: RUN THROUGH THE NIGHT
+  file: eurobeat.yaml
+  jacket: assets/cover-eurobeat.jpg
+  bpm: 158
+  key: A Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: renaissance
+  title: ハイパールネッサンス
+  title_en: HYPER RENAISSANCE
+  file: renaissance.yaml
+  jacket: assets/cover-renaissance.jpg
+  bpm: 150
+  key: D Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: dubstep
+  title: 重低音ドロップ
+  title_en: HEAVY BASS DROP
+  file: dubstep.yaml
+  jacket: assets/cover-dubstep.jpg
+  bpm: 140
+  key: F Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: finalbattle
+  title: 最終決戦
+  title_en: THE FINAL BATTLE
+  file: finalbattle.yaml
+  jacket: assets/cover-lastbattle.jpg
+  bpm: 152
+  key: D Minor
+  composer: Muse
+  steps_per_bar: 16
+  total_steps: 128
+- id: windride
+  title: 風に乗って
+  title_en: RIDING THE WIND
+  file: windride.yaml
+  jacket: assets/cover-wind.jpg
+  bpm: 84
+  key: D 都節音階
+  composer: Muse
+  steps_per_bar: 12
+  total_steps: 96
+- id: studio-adventure
+  title: 冒険の始まり
+  title_en: OVERWORLD THEME
+  file: studio-adventure.yaml
+  jacket: assets/cover-studio-adventure.jpg
+  bpm: 132
+  key: C Major
+  composer: null
+  steps_per_bar: 16
+  total_steps: 64
+- id: studio-dungeon
+  title: ダンジョン探索
+  title_en: MYSTIC CAVERN
+  file: studio-dungeon.yaml
+  jacket: assets/cover-studio-dungeon.jpg
+  bpm: 108
+  key: A Minor
+  composer: null
+  steps_per_bar: 16
+  total_steps: 64
+- id: studio-boss
+  title: ボスバトル
+  title_en: DECISIVE BATTLE
+  file: studio-boss.yaml
+  jacket: assets/cover-studio-boss.jpg
+  bpm: 168
+  key: E Minor
+  composer: null
+  steps_per_bar: 16
+  total_steps: 64

@@ -1,0 +1,130 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "dungeon"
+title: "ダンジョン"
+title_en: "INTO THE RUINS"
+composer: "Muse"
+scene: "DUNGEON — 遺跡"
+description: "松明の灯りと水晶の微光だけが頼りの地下遺跡。Dマイナーのまばらな旋律に深いディレイをかけ、静けさと緊張を描きました。"
+bpm: 80
+key: "D Minor"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 128
+bars: 8
+jacket: "assets/cover-dungeon.jpg"
+jacket_alt: "ダンジョンのジャケットイラスト：松明と水晶の地下遺跡"
+accent_color: "#0e8f8c"
+
+parts:
+    lead: [
+      "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5", null, null, null, null, "A4", "A4", "A4", "A4",
+      "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "E5", "E5", "E5", "E5", "D5", "D5", "D5", "D5",
+      "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5", null, null, null, null, null, null, null, null,
+      "C#5", "C#5", "C#5", "C#5", "C#5", "C#5", "C#5", "C#5", "E5", "E5", "E5", "E5", "E5", "E5", "E5", "E5",
+      "A5", "A5", "A5", "A5", "A5", "A5", "A5", "A5", "G5", "G5", "G5", "G5", "F5", "F5", "F5", "F5",
+      "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5", null, null, null, null, "Bb4", "Bb4", "Bb4", "Bb4",
+      "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", null, null, null, null,
+      "E5", "E5", "E5", "E5", "E5", "E5", "E5", "E5", "C#5", "C#5", "C#5", "C#5", "C#5", "C#5", "C#5", "C#5"
+    ]
+    bass: [
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1",
+      "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2",
+      "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1",
+      "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1"
+    ]
+    pad_chords:
+      - ["A3", "D4", "F4"]
+      - ["A3", "D4", "F4"]
+      - ["A#3", "D4", "F4"]
+      - ["A3", "C#4", "E4"]
+      - ["A3", "D4", "F4"]
+      - ["G3", "A#3", "D4"]
+      - ["A#3", "D4", "F4"]
+      - ["A3", "C#4", "E4"]
+    pad_chords_midi:
+      - [57, 62, 65]
+      - [57, 62, 65]
+      - [58, 62, 65]
+      - [57, 61, 64]
+      - [57, 62, 65]
+      - [55, 58, 62]
+      - [58, 62, 65]
+      - [57, 61, 64]
+    drums:
+        kick: [
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        hat: [
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null,
+          null, null, null, null, null, null, 1, null, null, null, null, null, null, null, 1, null
+        ]
+
+settings:
+  voice:
+    melodyWave: sine
+    melodyGain: 0.24
+    filter: 2600
+    bassWave: sine
+    bassGain: 0.28
+    padWave: sine
+    padGain: 0.055
+  arp:
+    mode: down
+    every: 8
+    wave: sine
+    gain: 0.06
+  drum_level: 0.5
+  delay_mix: 0.34
+  delay_feedback: 0.45
+  drum_options:
+    crash: false
+
+source_notation:
+  lead: D5:8 -:4 A4:4 F5:8 E5:4 D5:4 D5:8 -:8 C#5:8 E5:8 A5:8 G5:4 F5:4 D5:8 -:4 Bb4:4 F5:12 -:4 E5:8 C#5:8
+  bass: D2:16 D2:16 Bb1:16 A1:16 D2:16 G2:16 Bb1:16 A1:16

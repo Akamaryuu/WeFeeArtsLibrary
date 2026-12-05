@@ -1,0 +1,73 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "adventure"
+title: "冒険の始まり 1 (Overworld Theme)"
+title_jp: "冒険の始まり 1"
+title_en: "OVERWORLD THEME"
+composer: "Gemini"
+bpm: 132
+key: null
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "FIELD — フィールド"
+description: "王道RPGフィールド風・明るいメロディ"
+jacket: "assets/cover-adventure.png"
+jacket_alt: "冒険の始まり 1のジャケット：朝日の草原と遠くの山並み"
+parts:
+  lead: [
+    "C5", null, "G4", null, "E4", null, "G4", "A4",
+    "B4", null, "C5", "B4", "A4", null, "G4", null,
+    "F4", null, "A4", null, "C5", null, "B4", "A4",
+    "G4", null, null, null, null, null, null, null,
+    "E5", null, "D5", "C5", "B4", null, "C5", "D5",
+    "E5", null, "C5", null, "A4", null, null, null,
+    "D5", null, "C5", "B4", "A4", null, "B4", null,
+    "C5", null, null, null, null, null, null, null
+  ]
+  sub: [
+    "E4", null, "E4", null, "C4", null, "E4", null,
+    "G4", null, "G4", null, "F4", null, "E4", null,
+    "D4", null, "F4", null, "A4", null, "F4", null,
+    "E4", null, "D4", null, "C4", null, "B3", null,
+    "G4", null, "G4", null, "G4", null, "G4", null,
+    "A4", null, "A4", null, "F4", null, "F4", null,
+    "F4", null, "F4", null, "D4", null, "G4", null,
+    "E4", null, "G4", null, "C5", null, null, null
+  ]
+  bass: [
+    "C3", null, "G2", null, "C3", null, "G2", null,
+    "G2", null, "D2", null, "G2", null, "B2", null,
+    "F2", null, "C3", null, "F2", null, "C3", null,
+    "C3", null, "G2", null, "E2", null, "G2", null,
+    "C3", null, "E3", null, "G3", null, "E3", null,
+    "A2", null, "E3", null, "F2", null, "C3", null,
+    "D2", null, "A2", null, "G2", null, "B2", null,
+    "C3", null, "G2", null, "C3", null, null, null
+  ]
+  drums: [
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", "H",
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", "S", "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", "H",
+    "K", null, "H", null, "S", null, "S", null,
+    "K", null, "K", null, "S", null, null, null
+  ]

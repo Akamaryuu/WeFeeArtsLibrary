@@ -1,0 +1,76 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "muse_serenade"
+title: "ミューズの小夜曲 (Muse Serenade)"
+title_jp: "ミューズの小夜曲"
+title_en: "MUSE SERENADE"
+composer: "Muse"
+bpm: 140
+key: "D Minor"
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "SERENADE — 小夜曲"
+description: "星空の下で紫の魔女が奏でる小夜曲"
+chord_progression: ["Dm", "Gm", "Bb", "A7"]
+lead_wave: "square"
+sub_wave: "triangle"
+jacket: "assets/cover-muse_serenade.png"
+jacket_alt: "ミューズの小夜曲のジャケット：星空の下で杖を掲げる紫の魔女"
+parts:
+  lead: [
+    "D5", null, "F5", null, "A5", null, "F5", "A5",
+    "G5", null, "F5", null, "E5", null, "F5", null,
+    "G5", null, "Bb5", null, "A5", null, "G5", null,
+    "F5", null, "D5", null, "F5", null, "G5", null,
+    "Bb5", null, "A5", "G5", "F5", null, "D5", null,
+    "F5", null, "A5", null, "D6", null, "C6", null,
+    "A5", null, "G5", "F5", "E5", null, "C#5", null,
+    "D5", null, "E5", "F5", "E5", null, "C#5", null
+  ]
+  sub: [
+    "D4", "F4", "A4", "D5", "A4", "F4", "D4", "F4",
+    "A4", "D5", "F5", "D5", "A4", "F4", "D4", "F4",
+    "G4", "Bb4", "D5", "G5", "D5", "Bb4", "G4", "Bb4",
+    "D5", "G5", "Bb5", "G5", "D5", "Bb4", "G4", "Bb4",
+    "Bb3", "D4", "F4", "Bb4", "F4", "D4", "Bb3", "D4",
+    "F4", "Bb4", "D5", "Bb4", "F4", "D4", "Bb3", "D4",
+    "A3", "C#4", "E4", "A4", "E4", "C#4", "A3", "C#4",
+    "E4", "A4", "G4", "E4", "C#4", "E4", "A4", "C#5"
+  ]
+  bass: [
+    "D2", null, "D2", null, "D3", null, "D2", null,
+    "D2", null, "D2", null, "D3", null, "A2", null,
+    "G2", null, "G2", null, "G3", null, "G2", null,
+    "G2", null, "G2", null, "D3", null, "G2", null,
+    "Bb1", null, "Bb1", null, "Bb2", null, "Bb1", null,
+    "Bb1", null, "Bb1", null, "F2", null, "Bb2", null,
+    "A1", null, "A1", null, "A2", null, "A1", null,
+    "A1", null, "A1", null, "E2", null, "C#2", null
+  ]
+  drums: [
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", "H",
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "S", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", "H",
+    "K", null, "H", null, "S", null, "H", "S",
+    "K", null, "S", null, "S", "S", "S", null
+  ]

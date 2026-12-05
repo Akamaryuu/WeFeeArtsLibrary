@@ -1,0 +1,106 @@
+# MuseMusic8bitPlayer (Space: 8-bit-bgm-loop-studio) 全曲一覧
+# 1曲1ファイル形式。各YAMLは単体でインポートできます。
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+track_count: 14
+tracks:
+  - id: "adventure"
+    title: "冒険の始まり 1 (Overworld Theme)"
+    composer: "Gemini"
+    bpm: 132
+    key: null
+    jacket: "assets/cover-adventure.png"
+    file: "adventure.yaml"
+  - id: "dungeon"
+    title: "ダンジョン探索 1 (Mystic Cavern)"
+    composer: "Gemini"
+    bpm: 108
+    key: null
+    jacket: "assets/cover-dungeon.png"
+    file: "dungeon.yaml"
+  - id: "boss"
+    title: "ボスバトル 1 (Decisive Battle)"
+    composer: "Gemini"
+    bpm: 168
+    key: null
+    jacket: "assets/cover-boss.png"
+    file: "boss.yaml"
+  - id: "adv_start"
+    title: "冒険の始まり 2 (Adventure Start)"
+    composer: "Gemini"
+    bpm: 132
+    key: "C Major"
+    jacket: "assets/cover-adv_start.png"
+    file: "adv_start.yaml"
+  - id: "dun_explore"
+    title: "ダンジョン探索 2 (Dungeon Explore)"
+    composer: "Gemini"
+    bpm: 112
+    key: "A Minor"
+    jacket: "assets/cover-dun_explore.png"
+    file: "dun_explore.yaml"
+  - id: "boss_btl"
+    title: "ボスバトル 2 (Boss Battle)"
+    composer: "Gemini"
+    bpm: 168
+    key: "E Minor"
+    jacket: "assets/cover-boss_btl.png"
+    file: "boss_btl.yaml"
+  - id: "town"
+    title: "街・拠点 (Town / Base)"
+    composer: "Gemini"
+    bpm: 100
+    key: "F Major"
+    jacket: "assets/cover-town.png"
+    file: "town.yaml"
+  - id: "victory"
+    title: "勝利・レベルアップ (Victory / Level Up)"
+    composer: "Gemini"
+    bpm: 145
+    key: "C Major"
+    jacket: "assets/cover-victory.png"
+    file: "victory.yaml"
+  - id: "first_battle"
+    title: "初めての戦い (First Battle)"
+    composer: "Gemini"
+    bpm: 148
+    key: "D Minor"
+    jacket: "assets/cover-first_battle.png"
+    file: "first_battle.yaml"
+  - id: "escape"
+    title: "逃走・チェイス (Frantic Escape)"
+    composer: "Gemini"
+    bpm: 176
+    key: "C Minor"
+    jacket: "assets/cover-escape.png"
+    file: "escape.yaml"
+  - id: "hyper_ren"
+    title: "ハイパールネッサンス (Hyper Renaissance)"
+    composer: "Gemini"
+    bpm: 164
+    key: "D Harmonic Minor"
+    jacket: "assets/cover-hyper_ren.png"
+    file: "hyper_ren.yaml"
+  - id: "eurobeat"
+    title: "光の海を駆け抜けて (Eurobeat / High-Speed EDM)"
+    composer: "Gemini"
+    bpm: 160
+    key: "A Minor"
+    jacket: "assets/cover-eurobeat.png"
+    file: "eurobeat.yaml"
+  - id: "eurobeat_solo"
+    title: "光の海を駆け抜けて (Synth Solo)"
+    composer: "Gemini"
+    bpm: 160
+    key: "A Minor"
+    jacket: "assets/cover-eurobeat_solo.png"
+    file: "eurobeat_solo.yaml"
+  - id: "muse_serenade"
+    title: "ミューズの小夜曲 (Muse Serenade)"
+    composer: "Muse"
+    bpm: 140
+    key: "D Minor"
+    jacket: "assets/cover-muse_serenade.png"
+    file: "muse_serenade.yaml"

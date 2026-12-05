@@ -1,0 +1,75 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "first_battle"
+title: "初めての戦い (First Battle)"
+title_jp: "初めての戦い"
+title_en: "FIRST BATTLE"
+composer: "Gemini"
+bpm: 148
+key: "D Minor"
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "BATTLE — 通常戦闘"
+description: "王道RPGの通常戦闘"
+chord_progression: ["Dm", "Bb", "C", "Am->A7"]
+lead_wave: "square"
+jacket: "assets/cover-first_battle.png"
+jacket_alt: "初めての戦いのジャケット：交差する二本の剣"
+parts:
+  lead: [
+    "D5", null, "A4", "D5", "F5", null, "E5", "D5",
+    "E5", null, "F5", null, "G5", null, "A5", null,
+    "Bb5", null, "A5", "G5", "F5", null, "E5", "D5",
+    "E5", null, null, null, "C5", null, null, null,
+    "G5", null, "F5", "E5", "F5", null, "E5", "D5",
+    "E5", null, "D5", "C5", "D5", null, "E5", null,
+    "A4", null, "C#5", null, "E5", null, "G5", "F5",
+    "E5", null, "D5", null, "C#5", null, "A4", null
+  ]
+  sub: [
+    "D4", null, "F4", null, "A4", null, "D4", null,
+    "F4", null, "A4", null, "D4", null, "F4", null,
+    "D4", null, "F4", null, "Bb4", null, "D4", null,
+    "F4", null, "Bb4", null, "D4", null, "F4", null,
+    "E4", null, "G4", null, "C5", null, "E4", null,
+    "G4", null, "C5", null, "E4", null, "G4", null,
+    "C#4", null, "E4", null, "A4", null, "C#4", null,
+    "E4", null, "A4", null, "C#4", null, "E4", null
+  ]
+  bass: [
+    "D2", null, "D2", null, "D3", null, "D2", null,
+    "D2", null, "D2", null, "D3", null, "D2", null,
+    "Bb1", null, "Bb1", null, "A#2", null, "Bb1", null,
+    "Bb1", null, "Bb1", null, "A#2", null, "Bb1", null,
+    "C2", null, "C2", null, "C3", null, "C2", null,
+    "C2", null, "C2", null, "C3", null, "C2", null,
+    "A1", null, "A1", null, "A2", null, "A1", null,
+    "A1", null, "A1", null, "A2", null, "A1", null
+  ]
+  drums: [
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "K", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "K", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "K", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "K", null, "S", null, "H", null
+  ]

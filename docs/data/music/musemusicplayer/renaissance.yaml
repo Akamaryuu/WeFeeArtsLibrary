@@ -1,0 +1,140 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "renaissance"
+title: "ハイパールネッサンス"
+title_en: "HYPER RENAISSANCE"
+composer: "Muse"
+scene: "RENAISSANCE — 宮廷の大広間"
+description: "バロックの宮廷に現代のドラムセットを持ち込んだ、ドラム主役の一曲。Dマイナー、150 BPMの推進力で、装飾音をちりばめたチェンバロ風の旋律と16分音符で駆け続けるアルペジオ、根音と5度を行き来するバロックなベースラインが対位法のように絡みます。ドラムは小節ごとに表情を変え、シンコペーションするキック、タムのグルーヴ、スネアロールで溜めて、最後は高・中・低タムを駆け下りるフィルで次のループのクラッシュへ着地する、聞かせる構成にしました。"
+bpm: 150
+key: "D Minor"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 128
+bars: 8
+jacket: "assets/cover-renaissance.jpg"
+jacket_alt: "ハイパールネッサンスのジャケットイラスト：金の装飾と大理石の柱が並ぶバロック宮殿の大広間に、チェンバロと現代のドラムセットが並ぶ舞台"
+accent_color: "#8a6d1a"
+
+parts:
+    lead: [
+      "D5", "C#5", "D5", "F5", "E5", "E5", "D5", "D5", "A4", "A4", "F4", "F4", "D5", "D5", "D5", "D5",
+      "F5", "F5", "D5", "D5", "Bb4", "Bb4", "D5", "D5", "F5", "E5", "F5", "A5", "G5", "G5", "F5", "F5",
+      "A5", "A5", "G5", "G5", "F5", "F5", "E5", "E5", "F5", "F5", "A5", "A5", "C6", "C6", "A5", "A5",
+      "G5", "G5", "E5", "E5", "C5", "C5", "E5", "E5", "D5", "E5", "F5", "G5", "A5", "A5", "A5", "A5",
+      "A5", "A5", "F5", "F5", "D5", "D5", "F5", "F5", "A5", "Bb5", "A5", "G5", "F5", "F5", "E5", "E5",
+      "G5", "G5", "Bb5", "Bb5", "D6", "D6", "Bb5", "Bb5", "A5", "A5", "G5", "G5", "F5", "F5", "E5", "E5",
+      "E5", "E5", "C#5", "C#5", "A4", "A4", "C#5", "C#5", "E5", "F5", "E5", "D5", "C#5", "C#5", "B4", "B4",
+      "D5", "D5", "D5", "D5", "F5", "F5", "F5", "F5", "A5", "A5", "A5", "A5", "D6", "D6", "C#6", "D6"
+    ]
+    bass: [
+      "D2", "D2", "A2", "A2", "D3", "D3", "A2", "A2", "D2", "D2", "A2", "A2", "F2", "F2", "A2", "A2",
+      "Bb1", "Bb1", "F2", "F2", "Bb2", "Bb2", "F2", "F2", "Bb1", "Bb1", "F2", "F2", "D2", "D2", "F2", "F2",
+      "F2", "F2", "C3", "C3", "F2", "F2", "C3", "C3", "F2", "F2", "C3", "C3", "A2", "A2", "C3", "C3",
+      "C2", "C2", "G2", "G2", "C3", "C3", "G2", "G2", "C2", "C2", "G2", "G2", "E2", "E2", "G2", "G2",
+      "D2", "D2", "A2", "A2", "D3", "D3", "A2", "A2", "D2", "D2", "A2", "A2", "F2", "F2", "A2", "A2",
+      "G2", "G2", "D3", "D3", "G2", "G2", "D3", "D3", "G2", "G2", "D3", "D3", "Bb2", "Bb2", "D3", "D3",
+      "A1", "A1", "E2", "E2", "A2", "A2", "E2", "E2", "A1", "A1", "E2", "E2", "C#2", "C#2", "E2", "E2",
+      "D2", "D2", "A2", "A2", "D3", "D3", "A2", "A2", "D2", "D2", "F2", "F2", "A2", "A2", "D3", "D3"
+    ]
+    pad_chords:
+      - ["D4", "F4", "A4"]
+      - ["A#3", "D4", "F4"]
+      - ["C4", "F4", "A4"]
+      - ["C4", "E4", "G4"]
+      - ["D4", "F4", "A4"]
+      - ["G3", "A#3", "D4"]
+      - ["A3", "C#4", "E4"]
+      - ["D4", "F4", "A4"]
+    pad_chords_midi:
+      - [62, 65, 69]
+      - [58, 62, 65]
+      - [60, 65, 69]
+      - [60, 64, 67]
+      - [62, 65, 69]
+      - [55, 58, 62]
+      - [57, 61, 64]
+      - [62, 65, 69]
+    drums:
+        kick: [
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, null, null, 1, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, 1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, 1,
+          1, null, null, null, null, null, 1, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, 1, null, 1, null, 1, null, 1, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, 1, 1, 1,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        hat: [
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          1, null, 1, null, 1, null, 1, null, 1, null, 1, null, 1, null, 1, null,
+          1, null, 1, null, 1, null, 1, null, null, null, null, null, null, null, null, null,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, 1, null, 1, null, 1, null, 1, null, 1, null, 1, null, 1, null,
+          1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        tom: [
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, "H", null, null, null, "M", null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null, "H", "H", "M", "M",
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, "H", null, null, null, "M", null, null, null, "L", null, null, null, "M", null,
+          null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, "H", "H", "H", "H", "M", "M", "M", "M", "L", "L", "L", "L"
+        ]
+
+settings:
+  voice:
+    melodyWave: square
+    melodyGain: 0.13
+    filter: 5600
+    bassWave: square
+    bassGain: 0.17
+    padWave: sawtooth
+    padGain: 0.018
+  arp:
+    mode: updown
+    every: 1
+    wave: square
+    gain: 0.03
+  drum_level: 1.1
+  delay_mix: 0.08
+  delay_feedback: 0.22
+  drum_options:
+    crash: true
+
+source_notation:
+  lead: D5:1 C#5:1 D5:1 F5:1 E5:2 D5:2 A4:2 F4:2 D5:4 F5:2 D5:2 Bb4:2 D5:2 F5:1 E5:1 F5:1 A5:1 G5:2 F5:2 A5:2 G5:2 F5:2 E5:2 F5:2 A5:2 C6:2 A5:2 G5:2 E5:2 C5:2 E5:2 D5:1 E5:1 F5:1 G5:1 A5:4 A5:2 F5:2 D5:2 F5:2 A5:1 Bb5:1 A5:1 G5:1 F5:2 E5:2 G5:2 Bb5:2 D6:2 Bb5:2 A5:2 G5:2 F5:2 E5:2 E5:2 C#5:2 A4:2 C#5:2 E5:1 F5:1 E5:1 D5:1 C#5:2 B4:2 D5:4 F5:4 A5:4 D6:2 C#6:1 D6:1
+  bass: D2:2 A2:2 D3:2 A2:2 D2:2 A2:2 F2:2 A2:2 Bb1:2 F2:2 Bb2:2 F2:2 Bb1:2 F2:2 D2:2 F2:2 F2:2 C3:2 F2:2 C3:2 F2:2 C3:2 A2:2 C3:2 C2:2 G2:2 C3:2 G2:2 C2:2 G2:2 E2:2 G2:2 D2:2 A2:2 D3:2 A2:2 D2:2 A2:2 F2:2 A2:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 Bb2:2 D3:2 A1:2 E2:2 A2:2 E2:2 A1:2 E2:2 C#2:2 E2:2 D2:2 A2:2 D3:2 A2:2 D2:2 F2:2 A2:2 D3:2

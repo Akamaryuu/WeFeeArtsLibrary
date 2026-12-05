@@ -1,0 +1,75 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "eurobeat_solo"
+title: "光の海を駆け抜けて (Synth Solo)"
+title_jp: "光の海を駆け抜けて (Synth Solo)"
+title_en: "SYNTH SOLO"
+composer: "Gemini"
+bpm: 160
+key: "A Minor"
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "EUROBEAT — シンセソロ"
+description: "16分音符で駆け抜ける高速シンセソロ"
+chord_progression: ["Am", "F", "Dm", "E7"]
+lead_wave: "sawtooth"
+jacket: "assets/cover-eurobeat_solo.png"
+jacket_alt: "光の海を駆け抜けて (Synth Solo)のジャケット：ネオントンネルを駆けるスポーツカー"
+parts:
+  lead: [
+    "A5", "G#5", "A5", "E5", "C5", "E5", "A5", "C6",
+    "B5", "A5", "G5", "E5", "F5", "G5", "A5", "B5",
+    "C6", "B5", "A5", "F5", "A5", "C6", "D6", "C6",
+    "A5", "G5", "F5", "E5", "D5", "E5", "F5", "A5",
+    "D5", "F5", "A5", "D6", "C6", "A5", "F5", "D5",
+    "F5", "A5", "D6", "E6", "D6", "C6", "A5", "F5",
+    "E5", "G#5", "B5", "E6", "D6", "B5", "G#5", "E5",
+    "G#5", "B5", "D6", "C6", "B5", "G#5", "E5", "G#4"
+  ]
+  sub: [
+    "A3", "C4", "E4", "A4", "E4", "C4", "A3", "C4",
+    "E4", "A4", "C5", "A4", "E4", "C4", "A3", "C4",
+    "F3", "A3", "C4", "F4", "C4", "A3", "F3", "A3",
+    "C4", "F4", "A4", "F4", "C4", "A3", "F3", "A3",
+    "D3", "F3", "A3", "D4", "A3", "F3", "D3", "F3",
+    "A3", "D4", "F4", "D4", "A3", "F3", "A3", "D3",
+    "E3", "G#3", "B3", "E4", "B3", "G#3", "E3", "G#3",
+    "B3", "E4", "D4", "B3", "G#3", "E3", "G#3", "E3"
+  ]
+  bass: [
+    "A1", "A2", "A1", "A2", "A1", "A2", "A1", "A2",
+    "A1", "A2", "A1", "A2", "A1", "A2", "A1", "A2",
+    "F1", "F2", "F1", "F2", "F1", "F2", "F1", "F2",
+    "F1", "F2", "F1", "F2", "F1", "F2", "F1", "F2",
+    "D2", "D3", "D2", "D3", "D2", "D3", "D2", "D3",
+    "D2", "D3", "D2", "D3", "D2", "D3", "D2", "D3",
+    "E1", "E2", "E1", "E2", "E1", "E2", "E1", "E2",
+    "E1", "E2", "E1", "E2", "E1", "E2", "E1", "E2"
+  ]
+  drums: [
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", null, "H", null,
+    "K", null, "H", null, "K", "S", "S", "S"
+  ]

@@ -1,0 +1,130 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "town"
+title: "街のテーマ"
+title_en: "TOWN THEME"
+composer: "Muse"
+scene: "TOWN — 街"
+description: "市場の屋台と洗濯物のはためく路地、午後の憩いの曲。Fメジャーの穏やかな旋律を、柔らかい音色と控えめなリズムで包みました。"
+bpm: 92
+key: "F Major"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 128
+bars: 8
+jacket: "assets/cover-town.jpg"
+jacket_alt: "街のテーマのジャケットイラスト：市場の並ぶ石畳の路地"
+accent_color: "#2f8f57"
+
+parts:
+    lead: [
+      "A4", "A4", "A4", "A4", "C5", "C5", "C5", "C5", "F5", "F5", "F5", "F5", "F5", "F5", "E5", "E5",
+      "F5", "F5", "F5", "F5", "D5", "D5", "D5", "D5", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4",
+      "A4", "A4", "A4", "A4", "F4", "F4", "F4", "F4", "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5",
+      "E5", "E5", "E5", "E5", "G5", "G5", "G5", "G5", "E5", "E5", "E5", "E5", "C5", "C5", "C5", "C5",
+      "F5", "F5", "F5", "F5", "E5", "E5", "D5", "D5", "C5", "C5", "C5", "C5", "A4", "A4", "A4", "A4",
+      "D5", "D5", "D5", "D5", "F5", "F5", "F5", "F5", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "A4", "A4",
+      "G4", "G4", "G4", "G4", "Bb4", "Bb4", "Bb4", "Bb4", "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5",
+      "C5", "C5", "C5", "C5", "B4", "B4", "C5", "C5", "D5", "D5", "D5", "D5", null, null, null, null
+    ]
+    bass: [
+      "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "C3", "C3", "C3", "C3", "C3", "C3", "C3", "C3",
+      "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "A2", "A2", "A2", "A2", "A2", "A2", "A2", "A2",
+      "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2",
+      "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "C3", "C3", "C3", "C3", "C3", "C3", "C3", "C3",
+      "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "Bb2", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3",
+      "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "D3", "D3", "D3", "D3", "D3", "D3", "D3", "D3",
+      "C2", "C2", "C2", "C2", "C2", "C2", "C2", "C2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2"
+    ]
+    pad_chords:
+      - ["C4", "F4", "A4"]
+      - ["A#3", "D4", "F4"]
+      - ["A3", "D4", "F4"]
+      - ["G3", "C4", "E4"]
+      - ["C4", "F4", "A4"]
+      - ["A#3", "D4", "F4"]
+      - ["G3", "A#3", "D4"]
+      - ["G3", "C4", "E4"]
+    pad_chords_midi:
+      - [60, 65, 69]
+      - [58, 62, 65]
+      - [57, 62, 65]
+      - [55, 60, 64]
+      - [60, 65, 69]
+      - [58, 62, 65]
+      - [55, 58, 62]
+      - [55, 60, 64]
+    drums:
+        kick: [
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null
+        ]
+        hat: [
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null
+        ]
+
+settings:
+  voice:
+    melodyWave: triangle
+    melodyGain: 0.22
+    filter: 3000
+    bassWave: sine
+    bassGain: 0.27
+    padWave: sine
+    padGain: 0.05
+  arp:
+    mode: up
+    every: 4
+    wave: triangle
+    gain: 0.07
+  drum_level: 0.5
+  delay_mix: 0.14
+  delay_feedback: 0.3
+  drum_options:
+    crash: false
+
+source_notation:
+  lead: A4:4 C5:4 F5:6 E5:2 F5:4 D5:4 Bb4:8 A4:4 F4:4 D5:8 E5:4 G5:4 E5:4 C5:4 F5:4 E5:2 D5:2 C5:4 A4:4 D5:4 F5:4 Bb4:6 A4:2 G4:4 Bb4:4 D5:8 C5:4 B4:2 C5:2 D5:4 -:4
+  bass: F2:8 C3:8 Bb2:8 F3:8 D2:8 A2:8 C2:8 G2:8 F2:8 C3:8 Bb2:8 F3:8 G2:8 D3:8 C2:8 G2:8

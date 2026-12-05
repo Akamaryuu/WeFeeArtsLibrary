@@ -1,0 +1,75 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "escape"
+title: "逃走・チェイス (Frantic Escape)"
+title_jp: "逃走・チェイス"
+title_en: "FRANTIC ESCAPE"
+composer: "Gemini"
+bpm: 176
+key: "C Minor"
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "CHASE — 逃走"
+description: "休符ほぼなしの忙しいチェイス"
+chord_progression: ["Cm", "Ab", "Fm", "G7"]
+lead_wave: "pulse"
+jacket: "assets/cover-escape.png"
+jacket_alt: "逃走・チェイスのジャケット：風の渦とスピード線"
+parts:
+  lead: [
+    "G5", "F#5", "G5", "Eb5", "C5", "D5", "Eb5", "F5",
+    "G5", "Ab5", "G5", "F5", "Eb5", "D5", "C5", "B4",
+    "C5", "Eb5", "G5", "C6", "Bb5", "Ab5", "G5", "F5",
+    "Eb5", "F5", "Eb5", "D5", "C5", null, "Eb5", "D5",
+    "F5", "E5", "F5", "Ab5", "G5", "F5", "Eb5", "D5",
+    "Eb5", "D5", "C5", "B4", "C5", "D5", "Eb5", "F5",
+    "G5", "G5", "F#5", "G5", "Ab5", "G5", "F5", "Eb5",
+    "D5", "Eb5", "D5", "C5", "B4", "A4", "G4", "B4"
+  ]
+  sub: [
+    "C4", "Eb4", "G4", "C4", "Eb4", "G4", "C4", "Eb4",
+    "G4", "C4", "Eb4", "G4", "C4", "Eb4", "G4", "C4",
+    "Ab3", "C4", "Eb4", "Ab3", "C4", "Eb4", "Ab3", "C4",
+    "Eb4", "Ab3", "C4", "Eb4", "Ab3", "C4", "Eb4", "Ab3",
+    "F3", "Ab3", "C4", "F3", "Ab3", "C4", "F3", "Ab3",
+    "C4", "F3", "Ab3", "C4", "F3", "Ab3", "C4", "F3",
+    "B3", "F4", "G4", "B3", "F4", "G4", "B3", "F4",
+    "G4", "B3", "F4", "G4", "B3", "F4", "G4", "B3"
+  ]
+  bass: [
+    "C2", "C2", "C3", "C2", "C2", "C2", "C3", "C2",
+    "C2", "C2", "C3", "C2", "C2", "C2", "C3", "C2",
+    "Ab1", "Ab1", "G#2", "Ab1", "Ab1", "Ab1", "G#2", "Ab1",
+    "Ab1", "Ab1", "G#2", "Ab1", "Ab1", "Ab1", "G#2", "Ab1",
+    "F1", "F1", "F2", "F1", "F1", "F1", "F2", "F1",
+    "F1", "F1", "F2", "F1", "F1", "F1", "F2", "F1",
+    "G1", "G1", "G2", "G1", "G1", "G1", "G2", "G1",
+    "G1", "G1", "G2", "G1", "G1", "G1", "G2", "G1"
+  ]
+  drums: [
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, "H", null, "S", null, "H", null
+  ]

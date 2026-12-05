@@ -1,0 +1,112 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "studio-adventure"
+title: "冒険の始まり"
+title_en: "OVERWORLD THEME"
+composer: null
+source: "8-BIT BGM LOOP STUDIO (Tone.js) から MuseMusicPlayer へ移植した曲"
+scene: "STUDIO — スタジオ移植"
+description: "「8-BIT BGM LOOP STUDIO」から取り込んだ王道RPGフィールド風の一曲。Cメジャー、132 BPM、4小節（64ステップ）のループです。矩形波のリードが明るい旋律を歌い、矩形波のサブが和音で支え、三角波のベースが跳ねるように進みます。キック・スネア・ハットの素朴なリズム隊も含め、スタジオ側のデータをそのままこのプレイヤーのエンジンで鳴らしています。"
+bpm: 132
+key: "C Major"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 64
+bars: 4
+jacket: "assets/cover-studio-adventure.jpg"
+jacket_alt: "冒険の始まりのジャケットイラスト：ピクセルアートで描かれた、朝日の草原の丘から遠くの城を望む剣を持った勇者"
+accent_color: "#0e9f6e"
+
+parts:
+    lead: [
+      "C5", null, "G4", null, "E4", null, "G4", "A4", "B4", null, "C5", "B4", "A4", null, "G4", null,
+      "F4", null, "A4", null, "C5", null, "B4", "A4", "G4", null, null, null, null, null, null, null,
+      "E5", null, "D5", "C5", "B4", null, "C5", "D5", "E5", null, "C5", null, "A4", null, null, null,
+      "D5", null, "C5", "B4", "A4", null, "B4", null, "C5", null, null, null, null, null, null, null
+    ]
+    sub: [
+      "E4", null, "E4", null, "C4", null, "E4", null, "G4", null, "G4", null, "F4", null, "E4", null,
+      "D4", null, "F4", null, "A4", null, "F4", null, "E4", null, "D4", null, "C4", null, "B3", null,
+      "G4", null, "G4", null, "G4", null, "G4", null, "A4", null, "A4", null, "F4", null, "F4", null,
+      "F4", null, "F4", null, "D4", null, "G4", null, "E4", null, "G4", null, "C5", null, null, null
+    ]
+    bass: [
+      "C3", null, "G2", null, "C3", null, "G2", null, "G2", null, "D2", null, "G2", null, "B2", null,
+      "F2", null, "C3", null, "F2", null, "C3", null, "C3", null, "G2", null, "E2", null, "G2", null,
+      "C3", null, "E3", null, "G3", null, "E3", null, "A2", null, "E3", null, "F2", null, "C3", null,
+      "D2", null, "A2", null, "G2", null, "B2", null, "C3", null, "G2", null, "C3", null, null, null
+    ]
+    pad_chords:
+      - ["C4", "E4", "G4"]
+      - ["F4", "A4", "C5"]
+      - ["C4", "E4", "G4"]
+      - ["B3", "D4", "G4"]
+    pad_chords_midi:
+      - [60, 64, 67]
+      - [65, 69, 72]
+      - [60, 64, 67]
+      - [59, 62, 67]
+    drums:
+        kick: [
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, 1, null, 1, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, 1, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, 1, null, null, null, null, null, 1, null, null, null
+        ]
+        hat: [
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, 1,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, 1,
+          null, null, 1, null, null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+
+settings:
+  voice:
+    melodyWave: square
+    melodyGain: 0.15
+    subWave: square
+    subGain: 0.07
+    filter: 4200
+    bassWave: triangle
+    bassGain: 0.24
+    padWave: triangle
+    padGain: 0.03
+  arp:
+    mode: updown
+    every: 4
+    wave: square
+    gain: 0.018
+  drum_level: 0.9
+  delay_mix: 0.14
+  delay_feedback: 0.3
+  drum_options:
+    crash: false
+
+source_notation:
+  lead: C5:1 -:1 G4:1 -:1 E4:1 -:1 G4:1 A4:1 B4:1 -:1 C5:1 B4:1 A4:1 -:1 G4:1 -:1 F4:1 -:1 A4:1 -:1 C5:1 -:1 B4:1 A4:1 G4:1 -:7 E5:1 -:1 D5:1 C5:1 B4:1 -:1 C5:1 D5:1 E5:1 -:1 C5:1 -:1 A4:1 -:3 D5:1 -:1 C5:1 B4:1 A4:1 -:1 B4:1 -:1 C5:1 -:7
+  bass: C3:1 -:1 G2:1 -:1 C3:1 -:1 G2:1 -:1 G2:1 -:1 D2:1 -:1 G2:1 -:1 B2:1 -:1 F2:1 -:1 C3:1 -:1 F2:1 -:1 C3:1 -:1 C3:1 -:1 G2:1 -:1 E2:1 -:1 G2:1 -:1 C3:1 -:1 E3:1 -:1 G3:1 -:1 E3:1 -:1 A2:1 -:1 E3:1 -:1 F2:1 -:1 C3:1 -:1 D2:1 -:1 A2:1 -:1 G2:1 -:1 B2:1 -:1 C3:1 -:1 G2:1 -:1 C3:1 -:3
+  sub: E4:1 -:1 E4:1 -:1 C4:1 -:1 E4:1 -:1 G4:1 -:1 G4:1 -:1 F4:1 -:1 E4:1 -:1 D4:1 -:1 F4:1 -:1 A4:1 -:1 F4:1 -:1 E4:1 -:1 D4:1 -:1 C4:1 -:1 B3:1 -:1 G4:1 -:1 G4:1 -:1 G4:1 -:1 G4:1 -:1 A4:1 -:1 A4:1 -:1 F4:1 -:1 F4:1 -:1 F4:1 -:1 F4:1 -:1 D4:1 -:1 G4:1 -:1 E4:1 -:1 G4:1 -:1 C5:1 -:3

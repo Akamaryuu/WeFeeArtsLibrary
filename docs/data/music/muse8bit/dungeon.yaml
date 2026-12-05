@@ -1,0 +1,73 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "dungeon"
+title: "ダンジョン探索 1 (Mystic Cavern)"
+title_jp: "ダンジョン探索 1"
+title_en: "MYSTIC CAVERN"
+composer: "Gemini"
+bpm: 108
+key: null
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "DUNGEON — ダンジョン"
+description: "神秘的な短調アルペジオ＆重厚ベース"
+jacket: "assets/cover-dungeon.png"
+jacket_alt: "ダンジョン探索 1のジャケット：石壁の地下で灯るロウソク"
+parts:
+  lead: [
+    "A4", null, null, "E4", "F4", null, "E4", null,
+    "D4", null, null, "A3", "B3", null, "C4", null,
+    "B3", null, null, "E4", "G#4", null, "E4", null,
+    "A4", null, null, null, null, null, null, null,
+    "C5", null, null, "B4", "A4", null, "G4", null,
+    "F4", null, null, "E4", "D4", null, "F4", null,
+    "E4", null, "D4", null, "C4", null, "B3", null,
+    "A3", null, null, null, null, null, null, null
+  ]
+  sub: [
+    "A3", "C4", "E4", "A4", "E4", "C4", "A3", "C4",
+    "D3", "F3", "A3", "D4", "A3", "F3", "D3", "F3",
+    "E3", "G#3", "B3", "E4", "B3", "G#3", "E3", "G#3",
+    "A3", "C4", "E4", "A4", "G4", "E4", "C4", "B3",
+    "A3", "C4", "E4", "A4", "E4", "C4", "A3", "C4",
+    "D3", "F3", "A3", "D4", "A3", "F3", "D3", "F3",
+    "E3", "G#3", "B3", "E4", "E3", "G#3", "B3", "E4",
+    "A3", "E3", "C3", "E3", "A3", null, null, null
+  ]
+  bass: [
+    "A2", null, null, null, "A2", null, "G2", null,
+    "F2", null, null, null, "F2", null, "E2", null,
+    "E2", null, null, null, "E2", null, "G#2", null,
+    "A2", null, "E2", null, "A2", null, null, null,
+    "A2", null, null, null, "G2", null, null, null,
+    "F2", null, null, null, "D2", null, null, null,
+    "E2", null, null, null, "E2", null, "G#2", null,
+    "A2", null, "E2", null, "A1", null, null, null
+  ]
+  drums: [
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, null, "H",
+    "K", null, null, null, "H", null, null, null,
+    "K", null, "K", null, "S", null, "H", null,
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, null, "H",
+    "K", null, "H", null, "S", null, "H", null,
+    "K", null, null, null, "S", null, null, null
+  ]

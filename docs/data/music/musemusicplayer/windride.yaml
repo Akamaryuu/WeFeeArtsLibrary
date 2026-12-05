@@ -1,0 +1,149 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "windride"
+title: "風に乗って"
+title_en: "RIDING THE WIND"
+composer: "Muse"
+scene: "SKY — 空"
+description: "雲の上を風に乗って滑空する、和の浮遊感の曲。都節音階（D・E♭・G・A・B♭）だけで紡いだ旋律を、息遣いのある篠笛のような柔らかいリードで長く伸ばし、3/4拍子の揺れに乗せて青空をゆったり飛ぶ開放感を描きました。ドラムはほぼ無く、和太鼓のような低い打音が時おり響くだけ。高音のアルペジオは風の粒で、3小節目と6小節目にふっと強まる風のうねりが入ります。"
+bpm: 84
+key: "D 都節音階"
+meter: "3/4"
+steps_per_bar: 12
+total_steps: 96
+bars: 8
+jacket: "assets/cover-wind.jpg"
+jacket_alt: "風に乗ってのジャケットイラスト：雲海の上、青空を両腕を広げて滑空する着物姿の旅人と、風にたなびく帯と羽根"
+accent_color: "#0277bd"
+
+parts:
+    lead: [
+      "A4", "A4", "A4", "A4", "A4", "A4", "D5", "D5", "D5", "D5", "D5", "D5",
+      "Eb5", "Eb5", "Eb5", "Eb5", "Eb5", "Eb5", "Eb5", "Eb5", "Eb5", "D5", "D5", "D5",
+      "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "A4", "A4", "A4", "A4", "A4", "A4",
+      "G4", "G4", "G4", "G4", "G4", "G4", "G4", "G4", "G4", "G4", "G4", "G4",
+      "A4", "A4", "A4", "A4", "A4", "A4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4",
+      "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5", "D5", "Eb5", "Eb5", "Eb5",
+      "D5", "D5", "D5", "D5", "D5", "D5", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4", "Bb4",
+      "A4", "A4", "A4", "A4", "A4", "A4", "A4", "A4", "A4", null, null, null
+    ]
+    bass: [
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1",
+      "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2", "D2",
+      "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2", "Eb2",
+      "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1", "Bb1",
+      "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1", "A1"
+    ]
+    pad_chords:
+      - ["D4", "G4", "A4"]
+      - ["D#4", "G4", "A#4"]
+      - ["D4", "G4", "A4"]
+      - ["A#3", "D4", "G4"]
+      - ["D4", "G4", "A4"]
+      - ["D#4", "G4", "A#4"]
+      - ["A#3", "D4", "G4"]
+      - ["A3", "D4", "A4"]
+    pad_chords_midi:
+      - [62, 67, 69]
+      - [63, 67, 70]
+      - [62, 67, 69]
+      - [58, 62, 67]
+      - [62, 67, 69]
+      - [63, 67, 70]
+      - [58, 62, 67]
+      - [57, 62, 69]
+    drums:
+        kick: [
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        hat: [
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        tom: [
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, "L", null, null, null
+        ]
+
+settings:
+  voice:
+    melodyWave: triangle
+    melodyGain: 0.24
+    filter: 2800
+    melodyAttack: 0.09
+    bassWave: sine
+    bassGain: 0.26
+    padWave: triangle
+    padGain: 0.055
+  arp:
+    mode: up
+    every: 6
+    wave: sine
+    gain: 0.038
+    octave: 12
+    gust:
+      bars:
+      - 2
+      - 5
+      every: 3
+      gain: 0.055
+      octave: 12
+  drum_level: 0.5
+  delay_mix: 0.3
+  delay_feedback: 0.46
+  drum_options:
+    crash: false
+
+source_notation:
+  lead: A4:6 D5:6 Eb5:9 D5:3 Bb4:6 A4:6 G4:12 A4:6 Bb4:6 D5:9 Eb5:3 D5:6 Bb4:6 A4:9 -:3
+  bass: D2:12 Eb2:12 D2:12 Bb1:12 D2:12 Eb2:12 Bb1:12 A1:12

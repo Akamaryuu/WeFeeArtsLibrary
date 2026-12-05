@@ -1,0 +1,130 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "eurobeat"
+title: "ユーロビートで走り抜けろ！"
+title_en: "RUN THROUGH THE NIGHT"
+composer: "Muse"
+scene: "EUROBEAT — 夜の高速道路"
+description: "夜の高速道路を全開で走り抜けるユーロビート。158 BPMの四つ打ちキックと裏拍のハット、オクターブを行き来してドライブするベースの上に、ノコギリ波のシンセリフを主役に据えました。短いフレーズを繰り返してテンションを溜め、4小節目と7小節目では音階を駆け上がる上昇フレーズで一気に加速する、疾走感最優先のループです。"
+bpm: 158
+key: "A Minor"
+meter: "4/4"
+steps_per_bar: 16
+total_steps: 128
+bars: 8
+jacket: "assets/cover-eurobeat.jpg"
+jacket_alt: "ユーロビートで走り抜けろ！のジャケットイラスト：ネオンの光が流れる夜の高速道路を疾走する赤いスポーツカー"
+accent_color: "#6741d9"
+
+parts:
+    lead: [
+      "A4", "A4", "C5", "C5", "E5", "E5", "A5", "A5", "G5", "G5", "E5", "E5", "C5", "C5", "E5", "E5",
+      "A4", "A4", "C5", "C5", "E5", "E5", "A5", "A5", "B5", "B5", "A5", "A5", "G5", "G5", "E5", "E5",
+      "F5", "F5", "E5", "E5", "D5", "D5", "C5", "C5", "D5", "D5", "E5", "E5", "F5", "F5", "A5", "A5",
+      "G4", "G4", "A4", "A4", "B4", "B4", "C5", "C5", "D5", "D5", "E5", "E5", "F5", "F5", "G5", "G5",
+      "A4", "A4", "C5", "C5", "E5", "E5", "A5", "A5", "G5", "G5", "E5", "E5", "C5", "C5", "E5", "E5",
+      "E5", "E5", "A5", "A5", "C6", "C6", "A5", "A5", "G5", "G5", "E5", "E5", "D5", "D5", "B4", "B4",
+      "A4", "B4", "C5", "D5", "E5", "F5", "G5", "A5", "B5", "B5", "A5", "A5", "G5", "G5", "E5", "E5",
+      "A5", "A5", "A5", "A5", "G5", "G5", "E5", "E5", "A5", "A5", "A5", "A5", "C6", "C6", "C6", "C6"
+    ]
+    bass: [
+      "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2",
+      "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2",
+      "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2",
+      "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2",
+      "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2",
+      "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2", "A1", "A1", "A2", "A2",
+      "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2", "F1", "F1", "F2", "F2",
+      "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2", "G1", "G1", "G2", "G2"
+    ]
+    pad_chords:
+      - ["A3", "C4", "E4"]
+      - ["A3", "C4", "E4"]
+      - ["F3", "A3", "C4"]
+      - ["G3", "B3", "D4"]
+      - ["A3", "C4", "E4"]
+      - ["A3", "C4", "E4"]
+      - ["F3", "A3", "C4"]
+      - ["G3", "B3", "D4"]
+    pad_chords_midi:
+      - [57, 60, 64]
+      - [57, 60, 64]
+      - [53, 57, 60]
+      - [55, 59, 62]
+      - [57, 60, 64]
+      - [57, 60, 64]
+      - [53, 57, 60]
+      - [55, 59, 62]
+    drums:
+        kick: [
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null,
+          1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null
+        ]
+        snare: [
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null,
+          null, null, null, null, 1, null, null, null, null, null, null, null, 1, null, null, null
+        ]
+        hat: [
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null,
+          null, null, 1, null, null, null, 1, null, null, null, 1, null, null, null, 1, null
+        ]
+
+settings:
+  voice:
+    melodyWave: sawtooth
+    melodyGain: 0.14
+    filter: 6200
+    bassWave: sawtooth
+    bassGain: 0.17
+    padWave: sawtooth
+    padGain: 0.016
+  arp:
+    mode: updown
+    every: 1
+    wave: square
+    gain: 0.028
+  drum_level: 1
+  delay_mix: 0.12
+  delay_feedback: 0.28
+  drum_options:
+    crash: true
+
+source_notation:
+  lead: A4:2 C5:2 E5:2 A5:2 G5:2 E5:2 C5:2 E5:2 A4:2 C5:2 E5:2 A5:2 B5:2 A5:2 G5:2 E5:2 F5:2 E5:2 D5:2 C5:2 D5:2 E5:2 F5:2 A5:2 G4:2 A4:2 B4:2 C5:2 D5:2 E5:2 F5:2 G5:2 A4:2 C5:2 E5:2 A5:2 G5:2 E5:2 C5:2 E5:2 E5:2 A5:2 C6:2 A5:2 G5:2 E5:2 D5:2 B4:2 A4:1 B4:1 C5:1 D5:1 E5:1 F5:1 G5:1 A5:1 B5:2 A5:2 G5:2 E5:2 A5:4 G5:2 E5:2 A5:4 C6:4
+  bass: A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 F1:2 F2:2 F1:2 F2:2 F1:2 F2:2 F1:2 F2:2 G1:2 G2:2 G1:2 G2:2 G1:2 G2:2 G1:2 G2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 A1:2 A2:2 F1:2 F2:2 F1:2 F2:2 F1:2 F2:2 F1:2 F2:2 G1:2 G2:2 G1:2 G2:2 G1:2 G2:2 G1:2 G2:2

@@ -1,0 +1,76 @@
+# ============================================================
+# Muse Music Track Data - 1曲1ファイル (Chiptune / Game BGM Spec)
+# ------------------------------------------------------------
+# 記法ルール:
+# - 音名: 英語音名 + オクターブ (例: C4, D#4, Bb5, null=休符)
+# - ステップ: 16分音符基準 (steps_per_bar=16, total_steps=64 = 4小節 / 4/4拍子)
+# - parts.lead / sub / bass: 音名または null の64要素フラット配列
+#   (Tone.Sequence やステップシーケンサーへそのまま渡せます)
+# - parts.drums: "K"=キック, "S"=スネア, "H"=ハイハット, null=休符
+# - jacket: 出典Space内でのジャケット画像パス (assets/... をそのまま保持)
+# - このファイル単体で完結します。他ファイルへの参照はありません。
+# 出典: Space "8-bit-bgm-loop-studio" (MuseMusic8bitPlayer) 収録データ
+# ============================================================
+
+spec_version: "1.0"
+player: "MuseMusic8bitPlayer"
+source_space: "8-bit-bgm-loop-studio"
+id: "hyper_ren"
+title: "ハイパールネッサンス (Hyper Renaissance)"
+title_jp: "ハイパールネッサンス"
+title_en: "HYPER RENAISSANCE"
+composer: "Gemini"
+bpm: 164
+key: "D Harmonic Minor"
+time_signature: "4/4"
+steps_per_bar: 16
+total_steps: 64
+loop_bars: 4
+scene: "PALACE — 宮廷"
+description: "チェンバロ風の高密度な宮廷ハイパー曲"
+chord_progression: ["Dm", "A7/C#", "Dm/F->Gm", "A7"]
+lead_wave: "square"
+sub_wave: "triangle"
+jacket: "assets/cover-hyper_ren.png"
+jacket_alt: "ハイパールネッサンスのジャケット：宝石をちりばめた黄金の王冠"
+parts:
+  lead: [
+    "D5", "F5", "A5", "D6", "C#6", "D6", "Bb5", "A5",
+    "G5", "A5", "F5", "E5", "D5", "E5", "F5", "G5",
+    "A5", "G5", "F5", "E5", "D5", "C#5", "B4", "A4",
+    "G#4", "A4", "B4", "C#5", "D5", "E5", "F5", "G5",
+    "A5", "D6", "C6", "Bb5", "A5", "G5", "F5", "E5",
+    "D5", "G5", "F5", "E5", "D5", "C#5", "D5", "E5",
+    "F5", "E5", "D5", "C#5", "E5", "D5", "C#5", "B4",
+    "A4", "C#5", "E5", "G5", "Bb5", "A5", "G5", "E5"
+  ]
+  sub: [
+    "D4", "F4", "A4", "D5", "A4", "F4", "D4", "F4",
+    "A4", "D5", "F5", "D5", "A4", "F4", "A4", "C#5",
+    "E5", "C#5", "A4", "G4", "E4", "G4", "A4", "C#5",
+    "E5", "G5", "E5", "C#5", "A4", "G4", "E4", "C#4",
+    "F4", "A4", "D5", "F5", "D5", "A4", "F4", "A4",
+    "G4", "Bb4", "D5", "G5", "D5", "Bb4", "G4", "A4",
+    "A4", "C#5", "E5", "G5", "E5", "C#5", "A4", "G4",
+    "E4", "G4", "A4", "C#5", "E5", "G5", "E5", "C#5"
+  ]
+  bass: [
+    "D2", null, "D2", null, "D2", null, "D3", null,
+    "D2", null, "D2", null, "D2", null, "D3", null,
+    "C#2", null, "C#2", null, "C#2", null, "C#3", null,
+    "C#2", null, "C#2", null, "C#2", null, "C#3", null,
+    "D2", null, "D2", null, "D2", null, "D3", null,
+    "D2", null, "D2", null, "D2", null, "D3", null,
+    "A1", null, "A1", null, "A1", null, "A2", null,
+    "A1", null, "A1", null, "A1", null, "A2", null
+  ]
+  drums: [
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, "H", null,
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, "H", null,
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, "H", null,
+    "K", null, null, null, "H", null, null, null,
+    "K", null, null, null, "S", null, "H", null
+  ]

@@ -1,0 +1,139 @@
+# ============================================================
+# MuseMusic Track YAML - spec v1 (1曲1ファイル / one track per file)
+# このファイル単体で、どのプレイヤーからでもインポートできます。
+#
+# 記法:
+# - 音名は英語音名+オクターブ (例: C4, F#5, Bb3)。null は休符。
+# - parts の各パートはステップ配列です。1要素 = 1ステップ
+#   (ステップ幅は steps_per_bar が16の曲では16分音符)。
+# - 音が鳴っているステップにはその音名が入ります。持続する音は
+#   持続ステップ数ぶん同じ音名が続きます。
+# - drums は ヒットするステップが 1、無いステップが null。
+#   tom だけは音高つきで H (高) / M (中) / L (低) を使います。
+# - pad_chords は小節ごとの和音 (パッド) で、各小節の構成音です。
+#   アルペジオはこの和音から settings.arp の設定で生成されます。
+# - source_notation には MuseMusicPlayer 内の元の記法
+#   (NOTE:DUR トークン列) をそのまま保持しています。
+# ============================================================
+
+spec_version: 1
+player: "MuseMusicPlayer"
+id: "spring"
+title: "春の訪れ"
+title_en: "ARRIVAL OF SPRING"
+composer: "Muse"
+scene: "SPRING — 桜の野"
+description: "桜吹雪の舞う春の野原の曲。6/8拍子の揺れるリズムに、ヨナ抜き音階（A・B・C#・E・F#）だけで紡いだ軽やかな旋律を、フルート風の柔らかいサイン波で吹かせました。高音のベルのようなアルペジオが花びらの粒となって散り、3小節目と6小節目ではふわっと粒の数が増えて桜吹雪になる瞬間を作っています。ドラムは控えめな鼓動と花びらの着地のようなハットだけ、風通しのよい春の空気を描いたループです。"
+bpm: 120
+key: "A Major"
+meter: "6/8"
+steps_per_bar: 12
+total_steps: 96
+bars: 8
+jacket: "assets/cover-spring.jpg"
+jacket_alt: "春の訪れのジャケットイラスト：大きな桜の木の下、花びらが吹雪のように舞う春の野原と小川、見上げる旅人"
+accent_color: "#c2255c"
+
+parts:
+    lead: [
+      "E5", "E5", "E5", "E5", "C#5", "C#5", "B4", "B4", "A4", "A4", "A4", "A4",
+      "F#5", "F#5", "F#5", "F#5", "F#5", "F#5", "E5", "E5", "C#5", "C#5", "C#5", "C#5",
+      "F#5", "F#5", "F#5", "F#5", "A5", "A5", "F#5", "F#5", "E5", "E5", "E5", "E5",
+      "E5", "E5", "E5", "E5", "E5", "E5", "B4", "B4", "A4", "A4", "A4", "A4",
+      "C#5", "C#5", "C#5", "C#5", "E5", "E5", "A5", "A5", "F#5", "F#5", "F#5", "F#5",
+      "E5", "E5", "F#5", "F#5", "A5", "A5", "F#5", "F#5", "E5", "E5", "C#5", "C#5",
+      "F#5", "F#5", "F#5", "F#5", "E5", "E5", "B4", "B4", "A4", "A4", "A4", "A4",
+      "B4", "B4", "B4", "B4", "B4", "B4", "A4", "A4", null, null, null, null
+    ]
+    bass: [
+      "A2", "A2", "A2", "A2", "A2", "A2", "E3", "E3", "E3", "E3", "E3", "E3",
+      "F#2", "F#2", "F#2", "F#2", "F#2", "F#2", "C#3", "C#3", "C#3", "C#3", "C#3", "C#3",
+      "D2", "D2", "D2", "D2", "D2", "D2", "A2", "A2", "A2", "A2", "A2", "A2",
+      "E2", "E2", "E2", "E2", "E2", "E2", "B2", "B2", "B2", "B2", "B2", "B2",
+      "A2", "A2", "A2", "A2", "A2", "A2", "E3", "E3", "E3", "E3", "E3", "E3",
+      "F#2", "F#2", "F#2", "F#2", "F#2", "F#2", "C#3", "C#3", "C#3", "C#3", "C#3", "C#3",
+      "D2", "D2", "D2", "D2", "D2", "D2", "A2", "A2", "A2", "A2", "A2", "A2",
+      "E2", "E2", "E2", "E2", "E2", "E2", "B2", "B2", "B2", "B2", "B2", "B2"
+    ]
+    pad_chords:
+      - ["A3", "C#4", "E4"]
+      - ["F#3", "A3", "C#4"]
+      - ["A3", "D4", "F#4"]
+      - ["B3", "E4", "A4"]
+      - ["A3", "C#4", "E4"]
+      - ["F#3", "A3", "C#4"]
+      - ["A3", "D4", "F#4"]
+      - ["B3", "E4", "A4"]
+    pad_chords_midi:
+      - [57, 61, 64]
+      - [54, 57, 61]
+      - [57, 62, 66]
+      - [59, 64, 69]
+      - [57, 61, 64]
+      - [54, 57, 61]
+      - [57, 62, 66]
+      - [59, 64, 69]
+    drums:
+        kick: [
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null,
+          1, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        snare: [
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, null, null, null, null, null
+        ]
+        hat: [
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null,
+          null, null, null, 1, null, null, null, null, null, 1, null, null
+        ]
+
+settings:
+  voice:
+    melodyWave: sine
+    melodyGain: 0.27
+    filter: 3000
+    melodyAttack: 0.045
+    bassWave: sine
+    bassGain: 0.24
+    padWave: triangle
+    padGain: 0.05
+  arp:
+    mode: updown
+    every: 4
+    wave: sine
+    gain: 0.045
+    octave: 12
+    gust:
+      bars:
+      - 2
+      - 5
+      every: 1
+      gain: 0.06
+      octave: 24
+  drum_level: 0.25
+  delay_mix: 0.3
+  delay_feedback: 0.44
+  drum_options:
+    crash: false
+
+source_notation:
+  lead: E5:4 C#5:2 B4:2 A4:4 F#5:6 E5:2 C#5:4 F#5:4 A5:2 F#5:2 E5:4 E5:6 B4:2 A4:4 C#5:4 E5:2 A5:2 F#5:4 E5:2 F#5:2 A5:2 F#5:2 E5:2 C#5:2 F#5:4 E5:2 B4:2 A4:4 B4:6 A4:2 -:4
+  bass: A2:6 E3:6 F#2:6 C#3:6 D2:6 A2:6 E2:6 B2:6 A2:6 E3:6 F#2:6 C#3:6 D2:6 A2:6 E2:6 B2:6
