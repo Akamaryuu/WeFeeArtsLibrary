@@ -40,6 +40,7 @@
   .status{color:var(--muted); font-size:13px; margin-top:10px; min-height:1.4em;}
   footer{color:var(--muted); font-size:12px; margin:22px 0 8px; line-height:1.7;}
   a{color:var(--accent);}
+.panel{position:sticky;top:8px;z-index:60;box-shadow:0 10px 28px rgba(0,0,0,.4);} #viz{width:100%;height:76px;display:block;margin-top:10px;}
 </style>
 </head>
 <body>
@@ -59,6 +60,7 @@
     <button id="loopBtn" class="active" title="ループモード">🔁 1曲</button>
     <span class="vol">音量 <input type="range" id="vol" min="0" max="100" value="80"></span>
   </div>
+  <canvas id="viz"></canvas>
   <div class="status" id="status">読み込み中…</div>
 </div>
 
@@ -195,7 +197,10 @@ function ensureCtx(){
   const comp = actx.createDynamicsCompressor();
   comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 12;
   comp.attack.value = 0.003; comp.release.value = 0.25;
-  master.connect(comp); comp.connect(actx.destination);
+  master.connect(comp);
+  vizAnalyser = actx.createAnalyser(); vizAnalyser.fftSize = 256; vizAnalyser.smoothingTimeConstant = 0.78;
+  comp.connect(vizAnalyser); vizAnalyser.connect(actx.destination);
+  vizGetLevels = vizAnalyserLevels;
   const len = actx.sampleRate;
   noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
   const d = noiseBuf.getChannelData(0);
@@ -501,6 +506,50 @@ async function init(){
 }
 init();
 
+</script>
+
+<script>
+/* ==== スペクトラム・ビジュアライザ ==== */
+let vizGetLevels = null, vizAnalyser = null;
+const vizFreq = new Uint8Array(256);
+function vizAnalyserLevels(){
+  if(!vizAnalyser) return null;
+  vizAnalyser.getByteFrequencyData(vizFreq);
+  const out = [], bins = vizAnalyser.frequencyBinCount;
+  for(let i = 0; i < 48; i++){
+    const idx = Math.min(bins - 1, Math.floor(Math.pow(i / 48, 1.7) * bins * 0.72));
+    out.push(vizFreq[idx] / 255);
+  }
+  return out;
+}
+
+const vizCanvas = document.getElementById("viz");
+const viz2d = vizCanvas.getContext("2d");
+const vizSmooth = new Array(32).fill(0);
+function vizDraw(){
+  requestAnimationFrame(vizDraw);
+  
+  const dpr = window.devicePixelRatio || 1;
+  const W = Math.round(vizCanvas.clientWidth * dpr), H = Math.round(vizCanvas.clientHeight * dpr);
+  if(W > 0 && vizCanvas.width !== W){ vizCanvas.width = W; vizCanvas.height = H; }
+  viz2d.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
+  let src = null;
+  try { src = vizGetLevels && vizGetLevels(); } catch(e){}
+  const N = 32, bw = vizCanvas.width / N;
+  for(let i = 0; i < N; i++){
+    const t = src ? (src[Math.floor(i * src.length / N)] || 0) : 0;
+    vizSmooth[i] = Math.max(t, vizSmooth[i] * 0.80);
+    const bh = Math.max(2 * dpr, vizSmooth[i] * (vizCanvas.height - 4 * dpr));
+    const g = viz2d.createLinearGradient(0, vizCanvas.height, 0, vizCanvas.height - bh);
+    g.addColorStop(0, "#7c3aed"); g.addColorStop(1, "#e9d5ff");
+    viz2d.fillStyle = g;
+    const x = i * bw + bw * 0.18, w = bw * 0.64, y = vizCanvas.height - bh, r = Math.min(3 * dpr, w / 2, bh);
+    viz2d.beginPath();
+    if(viz2d.roundRect) viz2d.roundRect(x, y, w, bh, r); else viz2d.rect(x, y, w, bh);
+    viz2d.fill();
+  }
+}
+requestAnimationFrame(vizDraw);
 </script>
 </body>
 </html>
