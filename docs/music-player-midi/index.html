@@ -10,7 +10,6 @@
 <meta property="og:image" content="https://akamaryuu.github.io/WeFeeArtsHub/assets/ogp/library.jpg">
 <meta property="og:type" content="website">
 <script src="js-yaml.min.js"></script>
-<script src="soundfont-player.js"></script>
 <style>
   :root{
     --bg:#0d1d13; --panel:#142a1c; --panel2:#1d3a28; --line:#2f5c40; --text:#e6f5ea; --muted:#9ec4ab; --accent:#5ce08a; --accent2:#ffe29a;
@@ -200,19 +199,72 @@ function ensureCtx(){
   for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
 }
 let sfPromise = null;
+const SF_BASES = [
+  "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/",
+  "https://gleitz.github.io/midi-js-soundfonts/MusyngKite/"
+];
+function nameToMidiNum(n){
+  const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); if(!m) return null;
+  const base = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]];
+  const acc = m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0;
+  return base + acc + (parseInt(m[3]) + 1) * 12;
+}
+async function fetchSfText(name){
+  let lastErr = null;
+  for(const base of SF_BASES){
+    for(let attempt = 0; attempt < 2; attempt++){
+      try {
+        const res = await fetch(base + name + "-mp3.js");
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        return await res.text();
+      } catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 600)); }
+    }
+  }
+  throw lastErr || new Error("fetch failed");
+}
+async function loadSfInstrument(name){
+  const text = await fetchSfText(name);
+  const begin = text.indexOf("MIDI.Soundfont.");
+  if(begin < 0) throw new Error("soundfont形式が不正です");
+  const eq = text.indexOf("=", begin) + 1;
+  const end = text.lastIndexOf(",");
+  const data = JSON.parse(text.slice(eq, end) + "}");
+  const buffers = {};
+  await Promise.all(Object.entries(data).map(async ([note, uri]) => {
+    const midi = nameToMidiNum(note); if(midi == null) return;
+    const b64 = uri.split(",")[1];
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    buffers[midi] = await actx.decodeAudioData(bytes.buffer);
+  }));
+  const active = new Set();
+  return {
+    play(midi, when, opts){
+      const buf = buffers[midi]; if(!buf) return null;
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const g = actx.createGain();
+      const vol = Math.min((opts && opts.gain) || 1, 4) * 0.3;
+      const dur = (opts && opts.duration) || 1.5;
+      g.gain.setValueAtTime(vol, when);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      src.connect(g); g.connect(master);
+      src.start(when); src.stop(when + dur + 0.1);
+      active.add(src); src.onended = () => active.delete(src);
+      return { stop(){ try { src.stop(); } catch(e){} } };
+    },
+    stop(){ active.forEach(s => { try { s.stop(); } catch(e){} }); active.clear(); }
+  };
+}
 async function loadInstruments(){
   if(sfReady) return;
   if(sfPromise) return sfPromise;
   sfPromise = (async () => {
-    const mk = inst => Soundfont.instrument(actx, inst, {
-      destination: master,
-      nameToUrl: (name, sf, format) => "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/" + name + "-" + format + ".js"
-    });
     const jobs = [["piano","acoustic_grand_piano"],["bass","acoustic_bass"],["strings","string_ensemble_1"]];
     const failed = [];
     for(const [key, inst] of jobs){
-      try { instruments[key] = await mk(inst); }
-      catch(e){ failed.push(inst + ": " + (e && e.name ? e.name + "/" : "") + (e && e.message ? e.message : String(e))); }
+      try { instruments[key] = await loadSfInstrument(inst); }
+      catch(e){ failed.push(inst + ": " + (e && e.message ? e.message : String(e))); }
     }
     if(failed.length === jobs.length) throw new Error("音源ロード全滅 " + failed.join(" | "));
     if(failed.length) console.warn("一部音源ロード失敗:", failed);
