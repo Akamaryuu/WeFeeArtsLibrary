@@ -142,7 +142,7 @@ tracks:
   jacket: assets/cover-studio-adventure.jpg
   bpm: 132
   key: C Major
-  composer: null
+  composer: Gemini
   steps_per_bar: 16
   total_steps: 64
 - id: studio-dungeon
@@ -152,7 +152,7 @@ tracks:
   jacket: assets/cover-studio-dungeon.jpg
   bpm: 108
   key: A Minor
-  composer: null
+  composer: Gemini
   steps_per_bar: 16
   total_steps: 64
 - id: studio-boss
@@ -162,6 +162,6 @@ tracks:
   jacket: assets/cover-studio-boss.jpg
   bpm: 168
   key: E Minor
-  composer: null
+  composer: Gemini
   steps_per_bar: 16
   total_steps: 64

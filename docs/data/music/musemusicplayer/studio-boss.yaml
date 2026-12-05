@@ -21,7 +21,7 @@ player: "MuseMusicPlayer"
 id: "studio-boss"
 title: "ボスバトル"
 title_en: "DECISIVE BATTLE"
-composer: null
+composer: "Gemini"
 source: "8-BIT BGM LOOP STUDIO (Tone.js) から MuseMusicPlayer へ移植した曲"
 scene: "STUDIO — スタジオ移植"
 description: "「8-BIT BGM LOOP STUDIO」から取り込んだ、高速で緊迫するボス戦の一曲。Eマイナー、168 BPM、4小節（64ステップ）のループです。矩形波のリードとサブが16分音符で畳みかけ、三角波のベースがオクターブを刻み続け、ほぼ全ステップに打音の入るドラムが圧をかけます。スタジオ側の疾走感をそのままに、このプレイヤーのエンジンで鳴らしています。"

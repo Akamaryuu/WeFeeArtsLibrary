@@ -21,7 +21,7 @@ player: "MuseMusicPlayer"
 id: "studio-dungeon"
 title: "ダンジョン探索"
 title_en: "MYSTIC CAVERN"
-composer: null
+composer: "Gemini"
 source: "8-BIT BGM LOOP STUDIO (Tone.js) から MuseMusicPlayer へ移植した曲"
 scene: "STUDIO — スタジオ移植"
 description: "「8-BIT BGM LOOP STUDIO」から取り込んだ、神秘的な洞窟探索の一曲。Aマイナー、108 BPM、4小節（64ステップ）のループです。矩形波のリードがまばらに問いかけるように進み、三角波のサブが短調のアルペジオを絶え間なく紡いで重厚なベースと絡みます。控えめなドラムと深めのディレイで、松明の灯る洞窟の静けさと緊張を残しました。"

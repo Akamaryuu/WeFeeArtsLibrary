@@ -21,7 +21,7 @@ player: "MuseMusicPlayer"
 id: "studio-adventure"
 title: "冒険の始まり"
 title_en: "OVERWORLD THEME"
-composer: null
+composer: "Gemini"
 source: "8-BIT BGM LOOP STUDIO (Tone.js) から MuseMusicPlayer へ移植した曲"
 scene: "STUDIO — スタジオ移植"
 description: "「8-BIT BGM LOOP STUDIO」から取り込んだ王道RPGフィールド風の一曲。Cメジャー、132 BPM、4小節（64ステップ）のループです。矩形波のリードが明るい旋律を歌い、矩形波のサブが和音で支え、三角波のベースが跳ねるように進みます。キック・スネア・ハットの素朴なリズム隊も含め、スタジオ側のデータをそのままこのプレイヤーのエンジンで鳴らしています。"
