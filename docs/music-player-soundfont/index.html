@@ -224,7 +224,7 @@ async function fetchSfText(name){
   }
   throw lastErr || new Error("fetch failed");
 }
-async function loadSfInstrument(name){
+async function loadSfInstrument(name, trim){
   const text = await fetchSfText(name);
   const begin = text.indexOf("MIDI.Soundfont.");
   if(begin < 0) throw new Error("soundfont形式が不正です");
@@ -246,7 +246,7 @@ async function loadSfInstrument(name){
       const buf = buffers[midi]; if(!buf) return null;
       const src = actx.createBufferSource(); src.buffer = buf;
       const g = actx.createGain();
-      const vol = Math.min(((opts && opts.gain) || 1) * 3.2, 14);
+      const vol = Math.min(((opts && opts.gain) || 1) * 3.2, 14) * (trim || 1);
       const dur = (opts && opts.duration) || 1.5;
       const rel = Math.min(0.08, dur * 0.3);
       g.gain.setValueAtTime(vol, when);
@@ -264,10 +264,10 @@ async function loadInstruments(){
   if(sfReady) return;
   if(sfPromise) return sfPromise;
   sfPromise = (async () => {
-    const jobs = [["piano","acoustic_grand_piano"],["bass","acoustic_bass"],["strings","string_ensemble_1"]];
+    const jobs = [["piano","acoustic_grand_piano",1],["bass","acoustic_bass",0.4],["strings","string_ensemble_1",0.27]];
     const failed = [];
-    for(const [key, inst] of jobs){
-      try { instruments[key] = await loadSfInstrument(inst); }
+    for(const [key, inst, trim] of jobs){
+      try { instruments[key] = await loadSfInstrument(inst, trim); }
       catch(e){ failed.push(inst + ": " + (e && e.message ? e.message : String(e))); }
     }
     if(failed.length === jobs.length) throw new Error("音源ロード全滅 " + failed.join(" | "));
