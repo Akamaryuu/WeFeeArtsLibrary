@@ -468,7 +468,6 @@ dlBtn.onclick = ()=>{
 document.querySelector(".transport").appendChild(dlBtn);
 
 async function init(){
-  if(typeof Soundfont === "undefined"){ $("status").textContent = "soundfont-player の読み込みに失敗しました。"; return; }
   const lists = $("lists");
   for(const lib of LIBS){
     try{
