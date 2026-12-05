@@ -199,16 +199,26 @@ function ensureCtx(){
   const d = noiseBuf.getChannelData(0);
   for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
 }
+let sfPromise = null;
 async function loadInstruments(){
   if(sfReady) return;
-  const mk = inst => Soundfont.instrument(actx, inst, {
-    destination: master,
-    nameToUrl: (name, sf, format) => "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/" + name + "-" + format + ".js"
-  });
-  instruments.piano   = await mk("acoustic_grand_piano");
-  instruments.bass    = await mk("acoustic_bass");
-  instruments.strings = await mk("string_ensemble_1");
-  sfReady = true;
+  if(sfPromise) return sfPromise;
+  sfPromise = (async () => {
+    const mk = inst => Soundfont.instrument(actx, inst, {
+      destination: master,
+      nameToUrl: (name, sf, format) => "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/" + name + "-" + format + ".js"
+    });
+    const jobs = [["piano","acoustic_grand_piano"],["bass","acoustic_bass"],["strings","string_ensemble_1"]];
+    const failed = [];
+    for(const [key, inst] of jobs){
+      try { instruments[key] = await mk(inst); }
+      catch(e){ failed.push(inst + ": " + (e && e.name ? e.name + "/" : "") + (e && e.message ? e.message : String(e))); }
+    }
+    if(failed.length === jobs.length) throw new Error("音源ロード全滅 " + failed.join(" | "));
+    if(failed.length) console.warn("一部音源ロード失敗:", failed);
+    sfReady = true;
+  })().catch(e => { sfPromise = null; throw e; });
+  return sfPromise;
 }
 /* ---- SMF ライター ---- */
 const TPQ = 480, STEP_TICKS = 120;
@@ -372,7 +382,7 @@ async function playIndex(i){
     $("status").textContent = "再生中（MIDI変換済み）: " + item.url;
     startPlay();
   }catch(e){
-    $("status").textContent = "読み込み失敗: " + e.message;
+    $("status").textContent = "読み込み失敗: " + (e && e.name ? e.name + " / " : "") + (e && e.message ? e.message : String(e));
   }
 }
 
