@@ -203,7 +203,7 @@ async function loadInstruments(){
   if(sfReady) return;
   const mk = inst => Soundfont.instrument(actx, inst, {
     destination: master,
-    nameToUrl: (name) => "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/" + inst + "-mp3/" + fileNote(name) + ".mp3"
+    nameToUrl: (name, sf, format) => "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/" + name + "-" + format + ".js"
   });
   instruments.piano   = await mk("acoustic_grand_piano");
   instruments.bass    = await mk("acoustic_bass");
