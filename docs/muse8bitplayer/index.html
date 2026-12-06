@@ -213,6 +213,29 @@
         }
         .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+        /* スマホ用: パネル内の曲選択ドロップダウン (PCでは非表示) */
+        .track-select-wrap { display: none; }
+        .track-select-wrap label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            margin: 0 0 8px;
+        }
+        #track-select {
+            width: 100%;
+            min-height: 44px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        #track-select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
         /* sliders & waveform */
         .controls {
             margin-top: 18px;
@@ -401,6 +424,7 @@
             .wave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .sliders { grid-template-columns: minmax(0, 1fr); }
             .status-pill { margin-left: 0; }
+            .track-select-wrap { display: block; margin: 0 0 16px; }
             .track-row { grid-template-columns: 50px 1fr auto; gap: 11px; padding: 10px 12px 10px 10px; }
             .track-row img { width: 50px; height: 50px; }
             .row-title { font-size: 16px; }
@@ -427,6 +451,38 @@
         .player.compact .play-btn svg { width: 22px; height: 22px; }
         .player.compact .screen { margin-top: 12px; padding: 10px 12px 12px; }
         .player.compact .viz-wrap { height: 54px; }
+
+        /* スマホではコンパクトバーをさらに細くする (高さ72px以内):
+           小ジャケット＋曲名＋曲選択ドロップダウン＋再生ボタンだけを残し、
+           ビジュアライザ・ステータス・ラベル類はすべて隠してリスト側の
+           スクロール面積を確保する */
+        @media (max-width: 720px) {
+            .player.compact { padding: 8px 12px; border-radius: 14px; top: 6px; }
+            .player.compact .player-top { display: flex; gap: 10px; align-items: center; }
+            .player.compact .cover-wrap { width: 44px; flex: none; }
+            .player.compact .cover { border-radius: 8px; }
+            .player.compact .loop-badge { display: none; }
+            .player.compact .np { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+            .player.compact h1.track-title {
+                font-size: 15px;
+                line-height: 1.3;
+                margin: 0;
+                flex: 1 1 auto;
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .player.compact .track-select-wrap { display: block; flex: 0 1 132px; min-width: 96px; margin: 0; }
+            .player.compact .track-select-wrap label { display: none; }
+            .player.compact #track-select { min-height: 40px; font-size: 13.5px; padding: 6px 8px; }
+            .player.compact .transport { flex: none; flex-wrap: nowrap; gap: 0; }
+            .player.compact .play-btn { width: 44px; height: 44px; }
+            .player.compact .play-btn svg { width: 20px; height: 20px; }
+            .player.compact .play-state,
+            .player.compact .status-pill,
+            .player.compact .screen { display: none; }
+        }
 
         @media (prefers-reduced-motion: reduce) {
             .cover-wrap.playing .cover, .track-row.active.playing .eq i, .status-dot.on { animation: none; }
@@ -455,6 +511,11 @@
                         <span class="chip" id="chip-key-wrap">調 <b id="chip-key">C Major</b></span>
                         <span class="chip">拍子 <b>4/4</b></span>
                         <span class="chip">ループ <b>4小節</b></span>
+                    </div>
+
+                    <div class="track-select-wrap">
+                        <label for="track-select">曲を選ぶ</label>
+                        <select id="track-select" aria-label="曲を選ぶ"></select>
                     </div>
 
                     <div class="transport">
@@ -1933,6 +1994,9 @@
                 btn.classList.toggle('playing', isSelected && state.isPlaying);
             });
 
+            // スマホ用ドロップダウンの選択状態も常に同期させる
+            if (trackSelect) trackSelect.value = trackKey;
+
             // 推奨BPMに自動更新
             state.bpm = track.defaultBpm;
             bpmSlider.value = state.bpm;
@@ -2163,10 +2227,33 @@
         let compactThreshold = 0;
         let compactRafPending = false;
 
+        // スマホ用: パネル内のドロップダウンでも曲を選べるようにする。
+        // 選択肢はプレイリストの並び順で生成し、選択は既存の selectTrack に委ねる
+        // (選択状態の同期は selectTrack 側で行う)。
+        const trackSelect = document.getElementById('track-select');
+        if (trackSelect) {
+            document.querySelectorAll('.track-btn').forEach(btn => {
+                const key = btn.dataset.track;
+                if (!TRACKS[key]) return;
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = TRACKS[key].jp;
+                trackSelect.appendChild(opt);
+            });
+            trackSelect.value = state.currentTrackKey;
+            trackSelect.addEventListener('change', () => {
+                selectTrack(trackSelect.value);
+            });
+        }
+
         function measureCompactThreshold() {
             if (!playerPanel || playerPanel.classList.contains('compact')) return;
-            // 展開時のパネル高さの約35% (最大300px) スクロールしたらコンパクト化する
-            compactThreshold = playerPanel.offsetTop + Math.min(Math.round(playerPanel.offsetHeight * 0.35), 300);
+            // スマホでは少しスクロールしたらすぐ細いバーにする (展開パネルが画面の大半を占めるため)。
+            // PCでは従来通り、展開時のパネル高さの約35% (最大300px) でコンパクト化する
+            const amount = window.innerWidth <= 720
+                ? 60
+                : Math.min(Math.round(playerPanel.offsetHeight * 0.35), 300);
+            compactThreshold = playerPanel.offsetTop + amount;
         }
 
         function updateCompactPlayer() {
