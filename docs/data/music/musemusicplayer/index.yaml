@@ -3,7 +3,7 @@
 spec_version: 1
 player: MuseMusicPlayer
 format: 1曲1ファイル (one YAML file per track)
-track_count: 16
+track_count: 18
 tracks:
 - id: adventure
   title: 冒険のテーマ
@@ -165,3 +165,23 @@ tracks:
   composer: Gemini
   steps_per_bar: 16
   total_steps: 64
+- id: forest-atelier-day
+  title: 森の中のアトリエ（昼）
+  title_en: ATELIER IN THE FOREST — DAY
+  file: forest-atelier-day.yaml
+  jacket: assets/cover-forest-atelier-day.jpg
+  bpm: 92
+  key: D Major
+  composer: Muse
+  steps_per_bar: 12
+  total_steps: 96
+- id: forest-atelier-night
+  title: 森の中のアトリエ（夜）
+  title_en: ATELIER IN THE FOREST — NIGHT
+  file: forest-atelier-night.yaml
+  jacket: assets/cover-forest-atelier-night.jpg
+  bpm: 92
+  key: D Major
+  composer: Muse
+  steps_per_bar: 12
+  total_steps: 96
